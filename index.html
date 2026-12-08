@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prøveøving Verdenssamfunnet</title>
+<meta name="claude:search" content="Øvingsside på norsk for samfunnsfag på videregående, kapittel 14 Konflikt og samarbeid i verdenssamfunnet og kapittel 15 Menneskerettighetene. Korte forklaringer med figurer, tidslinje, vetosimulator for Sikkerhetsrådet, sorteringsspill for rettigheter, begrepskort, flervalgsquiz og skriveoppgaver med fasit. Studieguide og repetisjon før skriftlig prøve om FN, EU, makt, klimaavtaler og menneskerettigheter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* Plan: kjølig papir, marineblå tekst. Blå = kap 14, plomme = kap 15. Én smal lesekolonne, kort som stables. */
+:root{--bg:#f3f5f9;--card:#ffffff;--ink:#16213a;--mute:#5b6682;--line:#d9deea;--k14:#1d5fc4;--k15:#a3336f;--good:#1c7c4a;--bad:#c0392b;--hl:#fff1b8;--soft:#e8eefb;
+--disp:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;--body:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;--ac:var(--k14)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1524;--card:#18203a;--ink:#e9edf8;--mute:#a3adc8;--line:#2c3657;--k14:#7fb0ff;--k15:#f08cc0;--good:#5fd39a;--bad:#ff8a7a;--hl:#4a4215;--soft:#1f2a4a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1524;--card:#18203a;--ink:#e9edf8;--mute:#a3adc8;--line:#2c3657;--k14:#7fb0ff;--k15:#f08cc0;--good:#5fd39a;--bad:#ff8a7a;--hl:#4a4215;--soft:#1f2a4a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--disp);line-height:1.15;text-wrap:balance;margin:0}
+main{max-width:720px;margin:0 auto;padding:0 16px 80px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{max-width:720px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+.tabs a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:15px}
+.tabs a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.js section.view{display:none}.js section.view.on{display:block}
+section.view{padding-top:26px}
+.k15{--ac:var(--k15)}
+.eyebrow{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
+h1{font-size:clamp(30px,7vw,44px);font-weight:800;margin:6px 0 10px}
+h2{font-size:24px;font-weight:800;margin:34px 0 4px}
+h3{font-size:18px;font-weight:600;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px;max-width:60ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.card p{margin:6px 0}
+.short{border-left:5px solid var(--ac);background:var(--soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0;font-weight:700}
+.ex{font-size:15px;color:var(--mute)}
+.ex b{color:var(--ink)}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:3px}
+details{border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--ac)}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.tile>b{display:block;font-family:var(--disp);font-size:17px;color:var(--ac)}
+.tile span{font-size:15px}
+</style>
+
+<div class="top"><nav class="tabs" aria-label="Deler">
+<a href="#start">Start</a><a href="#kap14">Kap 14</a><a href="#kap15">Kap 15</a><a href="#begreper">Begreper</a><a href="#quiz">Quiz</a><a href="#skriv">Skriv</a>
+</nav></div>
+
+<main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 8v8M9 12l5-4M9 12l5 4"/></symbol><symbol id="i-bubble" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10"/><path d="M3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-5-1s5 1 5 1c0 0 4 1 5-1s-3-3-5 1"/></symbol></defs></svg>
+
+<!-- START -->
+<style>
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left}
+.stat b{font-family:var(--disp);font-size:26px;display:block;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--mute)}
+.plan{counter-reset:o;display:grid;gap:10px}
+.plan a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 54px;position:relative}
+.plan a::before{counter-increment:o;content:counter(o);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.plan small{color:var(--mute);display:block}
+.tl{display:flex;gap:10px;overflow-x:auto;padding:6px 0 12px;scroll-snap-type:x proximity}
+.tl div{flex:none;width:140px;scroll-snap-align:start;border-top:5px solid var(--k14);background:var(--card);border-radius:0 0 10px 10px;padding:8px 10px;font-size:14px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tl div.m{border-top-color:var(--k15)}
+.tl b{font-family:var(--disp);font-size:20px;display:block;font-variant-numeric:tabular-nums}
+.key{font-size:14px;color:var(--mute);display:flex;gap:14px;flex-wrap:wrap}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+</style>
+<section class="view" id="start">
+<div class="eyebrow">Samfunnsfag · Del 4 Verdenssamfunnet</div>
+<h1>Øv til prøven på tre økter</h1>
+<p class="lead">Kapittel 14 og 15 kokt ned til det du trenger. Les kort, se figuren, test deg selv. Du trenger ikke kunne noe fra før.</p>
+
+<div class="stats">
+<div class="stat"><b id="sBeg">–</b><span>begreper du kan</span></div>
+<div class="stat"><b id="sQuiz">–</b><span>beste quizresultat</span></div>
+<div class="stat"><b id="sSkriv">–</b><span>skriveoppgaver øvd</span></div>
+</div>
+
+<h2>Planen</h2>
+<p class="lead">Hver økt tar rundt 45 minutter.</p>
+<div class="plan">
+<a href="#kap14"><b>Kapittel 14: Konflikt og samarbeid</b><small>Les kortene, åpne «Sjekk deg selv» under hvert. Prøv vetosimulatoren.</small></a>
+<a href="#kap15"><b>Kapittel 15: Menneskerettighetene</b><small>Les kortene, spill sorteringsspillet. Avslutt med 10 minutter begrepskort.</small></a>
+<a href="#quiz"><b>Test og skriv</b><small>Ta quizen til du har minst 80 %. Skriv så to–tre svar under Skriveoppgaver for hånd.</small></a>
+</div>
+
+<h2>Hele pensum i én setning</h2>
+<div class="card">
+<p class="short">Verden har ingen sjef. Derfor bestemmer makt mye, og derfor prøver land å lage regler og samarbeid som FN, EU, klimaavtaler og menneskerettigheter. Det virker delvis.</p>
+<p>Nesten alle spørsmål på prøven kan besvares med denne spenningen: <mark>makt og egeninteresse</mark> på den ene siden, <mark>regler og samarbeid</mark> på den andre.</p>
+</div>
+
+<h2>Tidslinje</h2>
+<p class="key"><span><i style="background:var(--k14)"></i>Kap 14</span><span><i style="background:var(--k15)"></i>Kap 15</span><span>Dra sidelengs</span></p>
+<div class="tl" tabindex="0" aria-label="Tidslinje, kan rulles sidelengs">
+<div><b>1945</b>FN opprettes med 51 land</div>
+<div class="m"><b>1948</b>Verdenserklæringen om menneskerettighetene</div>
+<div class="m"><b>1950</b>Den europeiske menneskerettskonvensjonen</div>
+<div><b>1951</b>Forløperen til EU starter med 6 land</div>
+<div class="m"><b>1989</b>Urfolkskonvensjonen. Sametinget opprettes</div>
+<div><b>1992</b>FNs klimakonvensjon</div>
+<div><b>1994</b>Folkemordet i Rwanda</div>
+<div><b>1997</b>Kyoto-avtalen</div>
+<div><b>2005</b>«Ansvar for å beskytte». Finnmarksloven</div>
+<div><b>2011</b>Syria-krigen starter. 22. juli-terroren</div>
+<div><b>2012</b>EU får Nobels fredspris</div>
+<div><b>2014</b>Russland tar Krim. Malala får fredsprisen</div>
+<div><b>2015</b>Paris-avtalen. Flyktningkrise i Europa</div>
+<div><b>2020</b>Storbritannia går ut av EU</div>
+</div>
+</section>
+
+<!-- KAP 14 -->
+<style>
+.ic{width:34px;height:34px;display:block;margin-bottom:6px;color:var(--ac);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.word{font-size:15px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:8px 0}
+.word b{color:var(--ac)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:15px}
+.cmp .h{font-family:var(--disp);font-weight:800;text-align:center;padding:4px}
+.cmp .l{grid-column:1/-1;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.cmp .c{border-radius:10px;padding:8px 10px;border:2px solid var(--good)}
+.cmp .c.x{border-color:var(--bad);border-style:dashed}
+.cmp .c::before{content:"✓ ";color:var(--good);font-weight:700}
+.cmp .c.x::before{content:"✗ ";color:var(--bad)}
+.see{position:relative;height:14px;border-radius:99px;background:linear-gradient(90deg,var(--bad),var(--line) 50%,var(--good));margin:26px 0 6px}
+.see i{position:absolute;left:32%;top:-9px;width:6px;height:32px;border-radius:3px;background:var(--ink)}
+.see i::after{content:"nå";position:absolute;top:-20px;left:-6px;font-style:normal;font-size:13px;font-weight:700}
+.ends{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.steps{display:grid;gap:6px}
+.steps div{border-radius:10px;padding:9px 12px;background:var(--soft);border-left:6px solid var(--ac);font-size:15px}
+.steps div:nth-child(2){margin-left:6%}.steps div:nth-child(3){margin-left:12%}.steps div:nth-child(4){margin-left:18%}
+.steps div.after{margin-left:0;border-left-color:var(--good);margin-top:8px}
+.steps b{font-family:var(--disp)}
+.arrow{font-size:13px;color:var(--mute);font-weight:700;display:flex;justify-content:space-between;margin:4px 0}
+.sr{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:6px;margin:10px 0}
+.sr button{border:2px solid var(--good);background:var(--card);border-radius:10px;padding:8px 4px;font-weight:700;font-size:15px;min-width:0}
+.sr button[aria-pressed="true"]{border-color:var(--bad);background:var(--bad);color:#fff}
+.sr button small{display:block;font-weight:400;font-size:12px}
+.dots{display:flex;gap:5px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mute)}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--good);display:inline-block}
+.res{font-family:var(--disp);font-size:19px;font-weight:800;padding:10px 12px;border-radius:10px;background:var(--soft);margin-top:8px}
+.res.bad{color:var(--bad)}.res.ok{color:var(--good)}
+.num{font-family:var(--disp);font-size:34px;font-weight:800;color:var(--ac);line-height:1;display:block}
+.dotrow{height:10px;max-width:100%;background:radial-gradient(circle,var(--ac) 4px,transparent 4.5px) 0 0/11px 10px}
+.grow>span{white-space:nowrap}.grow{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-size:14px;font-weight:700}
+.thermo{position:relative;height:18px;border-radius:99px;background:linear-gradient(90deg,#3b82c4,#e8c04a 55%,#d2452f);margin:34px 0 26px}
+.thermo i{position:absolute;top:-6px;width:3px;height:30px;background:var(--ink)}
+.thermo i span{position:absolute;white-space:nowrap;font-style:normal;font-size:13px;font-weight:700;transform:translateX(-50%)}
+.thermo i span.up{top:-20px}.thermo i span.dn{top:32px}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:15px}
+.pc div{border-radius:10px;padding:10px;background:var(--bg);border:1px solid var(--line)}
+.pc div:first-child{border-top:4px solid var(--good)}.pc div:last-child{border-top:4px solid var(--bad)}
+.pc b{font-family:var(--disp);display:block}
+.mc{border:2px solid var(--ac);border-radius:12px;padding:12px;margin-top:14px}
+.mq{font-weight:700;margin:0 0 8px!important}
+.mq::before{content:"Test deg: ";color:var(--ac)}
+.mo{display:grid;gap:6px}
+.mo button{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:9px;padding:9px 11px}
+.mo button.ok{border-color:var(--good);background:var(--soft);font-weight:700}
+.mo button.bad{border-color:var(--bad);text-decoration:line-through;opacity:.7}
+.mcx{display:none;margin:8px 0 0!important;font-size:15px}
+.mc.ans .mcx{display:block}
+</style>
+<section class="view" id="kap14">
+<div class="eyebrow">Kapittel 14 · s. 263–279</div>
+<h1>Konflikt og samarbeid i verden</h1>
+<p class="lead">Hvorfor bestemmer de sterkeste landene? Og hvordan prøver land å samarbeide likevel?</p>
+
+<h2>1. Verden har ingen sjef</h2>
+<div class="card">
+<p class="short">I Norge finnes det lover, politi og domstoler. Mellom land finnes det nesten ingenting sånt. Ingen kan tvinge et land.</p>
+<div class="cmp">
+<div class="h">Norge</div><div class="h">Verden</div>
+<div class="l">Hvem bestemmer?</div><div class="c">Stortinget</div><div class="c x">Ingen felles «verdens-storting»</div>
+<div class="l">Lover og domstoler?</div><div class="c">Ja, brudd straffes</div><div class="c x">Bare noen få, med liten makt</div>
+<div class="l">Politi?</div><div class="c">Ja</div><div class="c x">Ikke noe verdenspoliti</div>
+<div class="l">Samme verdier?</div><div class="c">Stort sett</div><div class="c x">Nei, landene er uenige</div>
+</div>
+<p style="margin-top:14px">Likevel er det ikke bare kaos. Land lager <b>avtaler</b> med hverandre og går sammen i <b>organisasjoner</b> som FN. Den som bryter en avtale, får kritikk og mister støtte.</p>
+<div class="see"><i></i></div>
+<div class="ends"><span>Konflikt og maktkamp</span><span>Samarbeid</span></div>
+<p class="ex">Verden svinger mellom de to. De siste årene har det vært mest konflikt.</p>
+<div class="mc"><p class="mq">Hvorfor sier vi at verdenssamfunnet er «uten styring»?</p><div class="mo">
+<button type="button">Fordi FN bestemmer alt</button>
+<button type="button" data-ok>Fordi det ikke finnes felles lover og noe politi som kan tvinge land</button>
+<button type="button">Fordi alle land er like sterke</button></div>
+<p class="mcx">Ingen står over landene. Derfor løses konflikter ofte med makt eller trusler.</p></div>
+</div>
+
+<h2>2. Stat og suverenitet</h2>
+<div class="card">
+<div class="word"><b>Stat</b> = et område som styrer seg selv. <b>Suveren</b> = bestemmer selv.</div>
+<p class="short">En suveren stat bestemmer over sitt eget land, lager sine egne lover og velger sin egen regjering.</p>
+<p>Verden har nesten 200 stater. De er ikke like sterke. Mellom land er det <mark>makt som teller</mark>.</p>
+<p class="ex"><b>Eksempel fra boka:</b> I 2017 kranglet Trump og Kim Jong-un om hvem som hadde størst «atomknapp». Det viser at land bruker trusler om våpen for å få viljen sin.</p>
+</div>
+
+<h2>3. Tre typer makt</h2>
+<div class="card">
+<div class="grid">
+<div class="tile"><svg class="ic" viewBox="0 0 24 24"><use href="#i-shield"/></svg><b>Militær makt</b><span>Våpen og soldater. Bare trusselen kan være nok. Et sterkt land kan også tilby beskyttelse.<br><em class="ex"><b>Eksempel:</b> Norge trenger USA i Nato. Da får USA innflytelse i Norge.</em></span></div>
+<div class="tile"><svg class="ic" viewBox="0 0 24 24"><use href="#i-coin"/></svg><b>Økonomisk makt</b><span>Penger. Straffe ved å stoppe handel, eller belønne med lån og støtte.<br><em class="ex"><b>Straff:</b> mot Russland etter Krim i 2014. <b>Belønning:</b> Kina gir lån til land i Afrika for å få råvarer.</em></span></div>
+<div class="tile"><svg class="ic" viewBox="0 0 24 24"><use href="#i-bubble"/></svg><b>Definisjonsmakt</b><span>Påvirke hva folk tenker og mener er riktig. Virker best når vi ikke merker det.<br><em class="ex"><b>Eksempler:</b> amerikanske filmer og musikk. Russiske trollfabrikker som sprer falske nyheter.</em></span></div>
+</div>
+<div class="word"><b>Sanksjoner</b> = økonomisk straff mot et land.</div>
+<div class="mc"><p class="mq">EU nekter å selge teknologi til et land. Hvilken makt er det?</p><div class="mo">
+<button type="button">Militær makt</button>
+<button type="button" data-ok>Økonomisk makt</button>
+<button type="button">Definisjonsmakt</button></div>
+<p class="mcx">Det er økonomisk straff, altså sanksjoner.</p></div>
+<div class="mc"><p class="mq">Mange i verden ser amerikanske serier og får lyst til å leve som amerikanere. Hvilken makt er det?</p><div class="mo">
+<button type="button">Økonomisk makt</button>
+<button type="button">Militær makt</button>
+<button type="button" data-ok>Definisjonsmakt</button></div>
+<p class="mcx">USA påvirker hva folk tenker og ønsker, uten at de merker det.</p></div>
+</div>
+
+<h2>4. FN skal skape fred</h2>
+<div class="card">
+<p class="short">FN ble startet i 1945, etter to verdenskriger, for å hindre nye kriger. I dag er 193 land med.</p>
+<p><b>FN-pakten</b> er reglene alle medlemsland skriver under på. Hovedregelen heter <mark>statssuverenitetsprinsippet</mark>: hvert land har rett til å styre seg selv. Blir et land angrepet, kan FN gripe inn.</p>
+<h3 style="margin-top:14px">FNs verktøy</h3>
+<div class="arrow"><span>Mildest</span><span>Hardest →</span></div>
+<div class="steps">
+<div><b>1 Diplomati</b><br>Få partene til å snakke sammen. Alltid første steg.</div>
+<div><b>2 Fredsbevarende styrker</b><br>FN-soldater passer på en våpenhvile. Begge sider må si ja.</div>
+<div><b>3 Sanksjoner</b><br>Økonomisk straff, for eksempel stopp i våpensalg.</div>
+<div><b>4 Militær makt</b><br>Sjelden. Bare når krigen kan spre seg eller sivile lider veldig.</div>
+<div class="after"><b>Etter krigen: fredsbygging</b><br>Samle inn våpen, bygge opp landet, hjelpe til med valg.</div>
+</div>
+<div class="mc"><p class="mq">Hva prøver FN alltid først?</p><div class="mo">
+<button type="button">Sanksjoner</button>
+<button type="button">Å sende soldater</button>
+<button type="button" data-ok>Diplomati, altså forhandlinger</button></div>
+<p class="mcx">FN sender ofte en spesialutsending som mekler mellom partene.</p></div>
+</div>
+
+<h2>5. Sikkerhetsrådet og veto</h2>
+<div class="card">
+<div class="word"><b>Veto</b> = en nei-stemme som stopper alt.</div>
+<p class="short">Bare Sikkerhetsrådet kan bestemme at FN skal gripe inn. Det har 15 land. Fem er faste og har vetorett.</p>
+<h3>Prøv: trykk på et land så det stemmer nei</h3>
+<div class="sr" id="veto">
+<button type="button" aria-pressed="false">USA<small>ja</small></button>
+<button type="button" aria-pressed="false">Kina<small>ja</small></button>
+<button type="button" aria-pressed="false">Russland<small>ja</small></button>
+<button type="button" aria-pressed="false">Frankrike<small>ja</small></button>
+<button type="button" aria-pressed="false">Storbritannia<small>ja</small></button>
+</div>
+<div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i> 10 valgte land stemmer ja</div>
+<div class="res ok" id="vetoRes">Vedtatt. FN kan gripe inn.</div>
+<p class="ex" style="margin-top:10px"><b>Eksempel:</b> I Syria-krigen (fra 2011, over 400 000 drept) sa Russland og Kina nei flere ganger. FN fikk ikke gjort noe.</p>
+<p class="ex"><b>Huskeregel:</b> De fem er vinnerne av andre verdenskrig: USA, Russland, Kina, Storbritannia, Frankrike.</p>
+</div>
+
+<h2>6. Hvorfor klarer ikke FN å stoppe alle kriger?</h2>
+<div class="card">
+<div class="grid">
+<div class="tile"><span class="num">1</span><b>Veto</b><span>De mektige kan si nei.<br><em class="ex"><b>Eksempel:</b> Syria.</em></span></div>
+<div class="tile"><span class="num">2</span><b>Ingen egen hær</b><span>Landene må sende soldater og penger selv. Ofte vil de ikke.<br><em class="ex"><b>Eksempel:</b> Rwanda 1994. FN trakk ut soldater. Rundt 800 000 ble drept på tre måneder.</em></span></div>
+<div class="tile"><span class="num">3</span><b>Borgerkriger</b><span>De fleste kriger er inni ett land. Da sier regelen at landet styrer seg selv.<br><em class="ex"><b>Løsning:</b> ansvar for å beskytte.</em></span></div>
+</div>
+<p class="short" style="margin-top:12px">Ansvar for å beskytte (2005): Hvis et land ikke beskytter sitt eget folk mot folkemord og andre grove overgrep, kan FN gripe inn. Også med militær makt.</p>
+<p>FN har likevel hjulpet: 71 fredsoperasjoner, og færre store kriger enn før 1945.</p>
+<div class="word"><b>Krig</b> = væpnet kamp for å knuse eller tvinge motstanderen.<br><b>Borgerkrig</b> = krig mellom grupper inni ett land.<br><b>Terrorisme</b> = vold for å skape frykt og fremme en politisk sak.</div>
+<div class="mc"><p class="mq">Hva viser folkemordet i Rwanda om FN?</p><div class="mo">
+<button type="button">At vetoretten stopper FN</button>
+<button type="button" data-ok>At FN ikke har egen hær og trenger at land stiller opp</button>
+<button type="button">At sanksjoner virker godt</button></div>
+<p class="mcx">Landene ville ikke sende flere soldater. Veto er eksemplet fra Syria.</p></div>
+<div class="mc"><p class="mq">Hvorfor var «ansvar for å beskytte» noe nytt?</p><div class="mo">
+<button type="button" data-ok>FN kan gripe inn i et land, selv om land egentlig skal styre seg selv</button>
+<button type="button">FN fikk sin egen hær</button>
+<button type="button">Vetoretten ble fjernet</button></div>
+<p class="mcx">Det er et unntak fra statssuverenitetsprinsippet, ved folkemord, krigsforbrytelser og etnisk rensing.</p></div>
+</div>
+
+<h2>7. EU, et fredsprosjekt?</h2>
+<div class="card">
+<p class="short">EU startet i 1951 for å hindre ny krig i Europa. Tanken: land som handler og samarbeider tett, kriger ikke mot hverandre.</p>
+<div class="grow">
+<span>1951</span><div><div class="dotrow" style="width:66px"></div></div>
+<span>I dag</span><div><div class="dotrow" style="width:297px"></div></div>
+</div>
+<p class="ex">Fra 6 til 27 land. Storbritannia gikk ut i 2020.</p>
+<p><b>EU har også fått flere oppgaver.</b> Først bare å fjerne toll. Nå også jordbruk, politi og utenrikspolitikk.</p>
+<div class="word"><b>Overnasjonalitet</b> = EU kan bestemme noe som alle medlemsland må følge, også de som stemte nei.</div>
+<div class="pc">
+<div><b>Ja, fred</b>Ingen store kriger mellom EU-land siden 1945. Nobels fredspris i 2012.</div>
+<div><b>Men sprekker</b>Uenighet om flyktninger i 2015. Partier som vil «ta tilbake kontrollen». Brexit.</div>
+</div>
+<div class="mc"><p class="mq">Hva betyr overnasjonalitet?</p><div class="mo">
+<button type="button">At alle land må være enige før noe bestemmes</button>
+<button type="button" data-ok>At EU kan bestemme noe alle medlemsland må følge</button>
+<button type="button">At EU har flere land enn FN</button></div>
+<p class="mcx">Flertallet bestemmer, og det gjelder også de som var imot. Derfor mister landene litt selvstyre.</p></div>
+</div>
+
+<h2>8. Problemer ingen land løser alene</h2>
+<div class="card">
+<div class="word"><b>Globalisering</b> = mennesker, penger, informasjon og ideer krysser grensene mer og mer. Land blir avhengige av hverandre.</div>
+<div class="grid">
+<div class="tile"><b>Klima</b><span>Utslipp i ett land rammer alle.</span></div>
+<div class="tile"><b>Flukt</b><span>Krig og fattigdom får folk til å flykte, for eksempel over Middelhavet.</span></div>
+<div class="tile"><b>Terror</b><span>IS og al-Qaida. Også høyreekstrem terror: 22. juli 2011, og Christchurch 2019, der terroristen var inspirert av Breivik.</span></div>
+</div>
+</div>
+
+<h2>9. Klimaavtalene</h2>
+<div class="card">
+<div class="steps">
+<div><b>1992 Klimakonvensjonen</b><br>Landene lover å samarbeide om utslipp. Starten på årlige klimamøter.</div>
+<div><b>1997 Kyoto</b><br>Rike land skal kutte 5 % innen 2012.</div>
+<div><b>2015 Paris</b><br>Alle land er med.</div>
+</div>
+<h3 style="margin-top:16px">Paris-avtalen</h3>
+<div class="thermo"><i style="left:60%"><span class="up">1,5° helst</span></i><i style="left:80%"><span class="dn">2° maks</span></i></div>
+<ul>
+<li>Hvert land lager <b>sine egne mål</b>.</li>
+<li>Målene skal bli strengere <b>hvert femte år</b>.</li>
+<li>Rike land kutter mest og <b>gir penger</b> til fattige land.</li>
+</ul>
+<h3 style="margin-top:14px">Hvorfor er det så vanskelig å bli enige?</h3>
+<ul>
+<li>Kutt koster penger. Hvem skal betale?</li>
+<li>Ingen kan tvinge et land. Hvem skal be Norge la olja ligge?</li>
+<li>Politikere vil bli valgt igjen.</li>
+<li>Alle venter på at de andre skal begynne.</li>
+</ul>
+<p class="ex"><b>Greta Thunberg</b> sa til EU-lederne: Politikken handler bare om konkurranse og makt. Vi må samarbeide og dele rettferdig.</p>
+<div class="mc"><p class="mq">Hva er målet i Paris-avtalen?</p><div class="mo">
+<button type="button">Kutte 5 % innen 2012</button>
+<button type="button" data-ok>Maks 2 grader varmere, helst 1,5</button>
+<button type="button">Null utslipp i alle land i 2020</button></div>
+<p class="mcx">5 % innen 2012 var Kyoto-avtalen.</p></div>
+</div>
+
+<h2>10. Mer splittelse nå</h2>
+<div class="card">
+<p class="short">Samarbeidet blir svakere når land setter seg selv først.</p>
+<ul>
+<li>Trump trakk USA ut av flere avtaler.</li>
+<li>Putin tok Krim fra Ukraina.</li>
+<li>Brexit: britene ville bestemme mer selv.</li>
+<li>Nasjonalistiske partier vokser i Europa.</li>
+</ul>
+</div>
+<p><a href="#kap15" style="font-weight:700;color:var(--k15)">Videre til kapittel 15 →</a></p>
+</section>
+
+<!-- KAP 15 -->
+<style>
+.str{display:grid;gap:8px}
+.str>div{border-radius:10px;padding:10px 12px;background:var(--bg);border:1px solid var(--line);font-size:15px}
+.str b{font-family:var(--disp);font-size:17px;display:block}
+.meter{display:flex;gap:4px;margin:6px 0}
+.meter i{height:8px;flex:1;border-radius:4px;background:var(--line)}
+.meter i.on{background:var(--ac)}
+.meter+small{font-weight:700;color:var(--ac)}
+.sort .item{font-family:var(--disp);font-size:22px;font-weight:800;text-align:center;padding:16px;border-radius:12px;background:var(--soft);min-height:62px}
+.sort .ops{display:grid;gap:8px;margin-top:10px}
+.sort button,.btn{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font-weight:700}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fb{min-height:26px;margin-top:8px;font-weight:700}
+.fb.ok{color:var(--good)}.fb.bad{color:var(--bad)}
+.note{border:1px solid var(--line);border-left:5px solid var(--mute);border-radius:0 10px 10px 0;padding:10px 14px;font-size:15px;margin:12px 0;background:var(--card)}
+.case{display:grid;gap:6px}
+.case div{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:15px}
+.case .r{font-family:var(--disp);font-weight:800;color:var(--card);background:var(--ac);border-radius:8px;padding:4px 8px;font-size:13px;width:92px;text-align:center}
+</style>
+<section class="view k15" id="kap15">
+<div class="eyebrow">Kapittel 15 · s. 281–291</div>
+<h1>Menneskerettighetene</h1>
+<p class="lead">Rettigheter alle mennesker har. De skal beskytte oss, særlig mot staten.</p>
+
+<h2>1. Hva er menneskerettigheter?</h2>
+<div class="card">
+<p class="short">Rettigheter og friheter du har bare fordi du er et menneske.</p>
+<div class="word"><b>Universelle</b> = gjelder alle, overalt. Uansett kjønn, religion, legning, eller hva du har gjort.</div>
+<p>Eksempler: rett til liv, ytringsfrihet, trosfrihet, frihet fra tortur, rett til skole og arbeid.</p>
+<p class="ex"><b>Eksempel fra boka:</b> Breivik saksøkte staten fordi han mente han ble behandlet umenneskelig i fengselet. Han vant først, men staten anket og vant til slutt. Poenget: rettighetene gjelder også for en terrorist.</p>
+<div class="mc"><p class="mq">Hvorfor kunne Breivik bruke menneskerettighetene?</p><div class="mo">
+<button type="button">Fordi han er norsk statsborger</button>
+<button type="button" data-ok>Fordi de er universelle og gjelder alle, uansett hva de har gjort</button>
+<button type="button">Fordi FN ba Norge om det</button></div>
+<p class="mcx">Universell betyr at ingen kan miste rettighetene sine.</p></div>
+</div>
+
+<h2>2. Erklæring eller konvensjon?</h2>
+<div class="card">
+<div class="word"><b>Erklæring</b> = et løfte. <b>Konvensjon</b> = en avtale landet <mark>må</mark> følge.</div>
+<p class="ex">Hvor forpliktende er de?</p>
+<div class="str">
+<div><b>Verdenserklæringen (FN, 1948)</b><div class="meter"><i class="on"></i><i></i><i></i></div><small>Løfte, ikke bindende</small><br>30 artikler. Laget etter andre verdenskrig og Holocaust. Det viktigste dokumentet.</div>
+<div><b>FN-konvensjonene</b><div class="meter"><i class="on"></i><i class="on"></i><i></i></div><small>Bindende</small><br>Land som bryter dem, kan klages inn til FN. Egne konvensjoner for barn, kvinner og mot tortur.</div>
+<div><b>Den europeiske menneskerettskonvensjonen (EMK, 1950)</b><div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i></div><small>Bindende + norsk lov + domstol</small><br>Gjelder i Europa. Norske domstoler kan dømme staten etter den. Det var den Breivik brukte.</div>
+</div>
+<div class="mc"><p class="mq">Hva er sant om Verdenserklæringen fra 1948?</p><div class="mo">
+<button type="button">Land kan dømmes etter den</button>
+<button type="button" data-ok>Den er det viktigste dokumentet, men er ikke bindende</button>
+<button type="button">Den gjelder bare i Europa</button></div>
+<p class="mcx">Derfor ble rettighetene skrevet inn i konvensjoner, som er bindende.</p></div>
+</div>
+
+<h2>3. To typer rettigheter</h2>
+<div class="card">
+<div class="grid">
+<div class="tile"><svg class="ic" viewBox="0 0 24 24"><use href="#i-shield"/></svg><b>Sivile og politiske</b><span>Staten skal <b>la deg være i fred</b> og la deg delta.<br>Sivile: ytringsfrihet, religionsfrihet, privatliv.<br>Politiske: stemmerett, rettssikkerhet.</span></div>
+<div class="tile"><svg class="ic" viewBox="0 0 24 24"><use href="#i-gift"/></svg><b>Økonomiske, sosiale og kulturelle</b><span>Staten skal <b>gi deg noe</b>.<br>Arbeid, skole, trygd, nok å leve av.</span></div>
+</div>
+<h3 style="margin-top:16px">Spill: hvilken type er dette?</h3>
+<div class="sort" id="sort">
+<div class="item" id="sortItem">Ytringsfrihet</div>
+<div class="ops"><button type="button" data-c="s">Sivil</button><button type="button" data-c="p">Politisk</button><button type="button" data-c="o">Økonomisk, sosial eller kulturell</button></div>
+<div class="fb" id="sortFb" aria-live="polite"></div>
+</div>
+</div>
+
+<h2>4. Urfolk</h2>
+<div class="card">
+<p class="short">Et urfolk bodde i et område før andre kom dit og laget en stat. Samene er urfolk i Norge.</p>
+<p>Andre urfolk: inuitter (Grønland, Canada) og aboriginer (Australia).</p>
+<p><b>Hvorfor egne rettigheter?</b> De er få, får lite makt i politikken, og språket og kulturen kan forsvinne.</p>
+<div class="grid">
+<div class="tile"><b>Språk</b><span>Rett til undervisning på eget språk.</span></div>
+<div class="tile"><b>Medbestemmelse</b><span>Rett til å være med og bestemme i egne saker.</span></div>
+<div class="tile"><b>Land og vann</b><span>Rett til naturressursene der de bor.</span></div>
+</div>
+<p style="margin-top:10px"><b>I Norge:</b> Sametinget (1989) og finnmarksloven (2005).</p>
+<p class="ex"><b>Eksempel:</b> Reineieren Jovsset Ánte Sara fikk beskjed om å slakte mange rein på grunn av en miljølov. Han mente det ødela samisk tradisjon og brøt rettighetene hans. Han tapte. Saken viser at staten og urfolk kan ha ulike interesser.</p>
+<div class="mc"><p class="mq">Hvorfor trenger urfolk ekstra beskyttelse?</p><div class="mo">
+<button type="button">Fordi de ikke er statsborgere</button>
+<button type="button" data-ok>Fordi de er en liten gruppe, og språk og kultur kan forsvinne</button>
+<button type="button">Fordi de ikke har menneskerettigheter</button></div>
+<p class="mcx">Som minoritet får de lite gjennomslag i vanlig politikk.</p></div>
+</div>
+
+<h2>5. Gjelder de egentlig alle?</h2>
+<div class="card">
+<p class="short">Dette kan komme som drøftingsoppgave. Lær begge sider.</p>
+<div class="pc">
+<div><b>Ja</b>Alle mennesker har de samme grunnleggende behovene. Rettighetene har støtte i hele verden.</div>
+<div><b>Kritikk</b>Ideen kommer fra Europa og handler om enkeltmennesket. Andre kulturer legger mer vekt på fellesskapet og plikter.</div>
+</div>
+<div class="mc"><p class="mq">Hva er kritikken mot at menneskerettighetene er universelle?</p><div class="mo">
+<button type="button">At de er for nye</button>
+<button type="button">At FN aldri har vedtatt dem</button>
+<button type="button" data-ok>At de er en vestlig idé om individet, og passer dårligere i kulturer der fellesskapet er viktigst</button></div>
+<p class="mcx">Boka nevner Kina og Pakistan som eksempler på kulturer med sterkere fellesskapsverdier.</p></div>
+</div>
+
+<h2>6. Brudd på menneskerettighetene</h2>
+<div class="card">
+<p class="short">Et land bryter menneskerettighetene når det ikke gjør det det har lovet i konvensjonene.</p>
+<p>Verst i land uten demokrati, som Nord-Korea og Saudi-Arabia. Men demokratier bryter dem også, for eksempel med dødsstraff.</p>
+<h3 style="margin-top:12px">Eksempel og rettighet</h3>
+<div class="case">
+<div><span class="r">Skole</span><span><b>Malala</b> fra Pakistan ble skutt fordi hun ville gå på skole. Fikk fredsprisen i 2014.</span></div>
+<div><span class="r">Barn</span><span><b>Kobolt i Kongo.</b> Barn jobber i gruver for å skaffe metall til mobilbatterier. Bryter barnekonvensjonen.</span></div>
+<div><span class="r">Tro</span><span><b>Trosfrihet.</b> Retten til å tro, og til ikke å tro. Mange land begrenser den med lover eller trakassering.</span></div>
+<div><span class="r">Norge</span><span>Rundt 1600 klager mot Norge i menneskerettsdomstolen. FN kritiserte Norge i 2018 for dårlig omsorg for unge asylsøkere som bor alene.</span></div>
+<div><span class="r">Klima</span><span>FN sier klimaendringer truer retten til helse, mat og vann. I 2017 saksøkte miljøorganisasjoner Norge for oljeleting. De tapte.</span></div>
+</div>
+<div class="mc"><p class="mq">Hvem er det som kan bryte menneskerettighetene?</p><div class="mo">
+<button type="button">Bare diktaturer</button>
+<button type="button" data-ok>Stater som ikke gjør det de har lovet i konvensjonene, også demokratier som Norge</button>
+<button type="button">Vanlige folk som bryter loven</button></div>
+<p class="mcx">Det er staten som har plikten. Også Norge har fått kritikk.</p></div>
+<div class="mc"><p class="mq">Hvilken rettighet handler Malala-saken om?</p><div class="mo">
+<button type="button" data-ok>Retten til utdanning</button>
+<button type="button">Stemmerett</button>
+<button type="button">Retten til privatliv</button></div>
+<p class="mcx">Retten til skole er en økonomisk, sosial og kulturell rettighet.</p></div>
+</div>
+
+<h2>7. Ytringsfrihet</h2>
+<div class="card">
+<div class="word"><b>Ytringsfrihet</b> = retten til å si og vise hva du mener.<br><b>Informasjonsfrihet</b> = retten til å høre og lese hva andre mener.</div>
+<p class="short">Uten ytringsfrihet, ikke noe demokrati. Vi må kunne diskutere og få informasjon for å kunne stemme.</p>
+<p class="ex"><b>Voltaire:</b> Du skal forsvare andres rett til å si noe, selv om du er helt uenig.</p>
+<div class="note">Denne delen stopper på side 291. Resten av kapitlet er ikke med ennå.</div>
+</div>
+
+<div class="note"><b>To små feil i boka.</b> Forbudet mot umenneskelig behandling står i artikkel 3 i EMK (boka skriver artikkel 8). Menneskerettsdomstolen ligger i Strasbourg (boka nevner Haag). Skriv «forbudet mot umenneskelig behandling i EMK», så er du trygg.</div>
+<p><a href="#begreper" style="font-weight:700;color:var(--k15)">Videre til begrepskortene →</a></p>
+</section>
+
+<!-- BEGREPER -->
+<style>
+.flash{perspective:900px}
+.fc{width:100%;min-height:210px;border:2px solid var(--ink);border-radius:16px;background:var(--card);padding:20px;display:grid;place-items:center;text-align:center}
+.fc .t{font-family:var(--disp);font-size:clamp(24px,6vw,32px);font-weight:800}
+.fc .d{font-size:17px;max-width:46ch}
+.fc small{color:var(--mute);display:block;margin-top:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row .btn{flex:1;min-width:130px}
+.btn.g{border-color:var(--good);color:var(--good)}.btn.r{border-color:var(--bad);color:var(--bad)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--good);width:0}
+</style>
+<section class="view" id="begreper">
+<div class="eyebrow">Begrepskort</div>
+<h1>Begrepene du må kunne forklare</h1>
+<p class="lead">Si forklaringen høyt før du snur kortet. Kort du ikke kan, kommer tilbake.</p>
+<div class="bar"><i id="fcBar"></i></div>
+<p id="fcCount" class="ex">Laster kort …</p>
+<div class="flash"><button type="button" class="fc" id="fc" aria-live="polite"><span class="t">Trykk for å starte</span></button></div>
+<div class="row"><button type="button" class="btn r" id="fcNo">Må øve mer</button><button type="button" class="btn g" id="fcYes">Kan den</button></div>
+<div class="row"><button type="button" class="btn" id="fcReset">Start alle kortene på nytt</button></div>
+</section>
+
+<!-- QUIZ -->
+<style>
+.q h3{font-size:21px;margin-bottom:12px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:10px;padding:11px 13px}
+.opts button.ok{border-color:var(--good);background:var(--soft)}
+.opts button.bad{border-color:var(--bad)}
+.opts button:disabled{cursor:default;opacity:1}
+.why{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--soft)}
+</style>
+<section class="view" id="quiz">
+<div class="eyebrow">Quiz</div>
+<h1>Test deg selv</h1>
+<p class="lead">Flervalg fra begge kapitlene. Du får forklaringen med en gang. Sikt mot minst 80 %.</p>
+<div class="bar"><i id="qBar"></i></div>
+<div class="card q" id="qBox"><p>Quizen starter når siden er ferdig lastet.</p></div>
+</section>
+
+<!-- SKRIV -->
+<style>
+.rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;counter-reset:r}
+.rec div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px}
+.rec div::before{counter-increment:r;content:counter(r);font-family:var(--disp);font-weight:800;font-size:22px;display:block;color:var(--k14)}
+.rec b{display:block}
+.wq{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:0}
+.wq summary{padding:12px 14px;color:var(--ink);display:flex;gap:10px;align-items:baseline}
+.wq summary .st{margin-left:auto;font-size:13px;white-space:nowrap}
+.wq .in{padding:0 14px 14px}
+.wq.done{border-color:var(--good)}.wq.done .st{color:var(--good)}
+.chip{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:1px 8px;flex:none}
+</style>
+<section class="view" id="skriv">
+<div class="eyebrow">Skriveoppgaver</div>
+<h1>Spørsmål du sannsynligvis får</h1>
+<p class="lead">Kortsvarene bygger på «Husker du?»-spørsmålene i boka, som lærere ofte henter prøvespørsmål fra. Drøftingsoppgavene er min vurdering av hva som er mest sannsynlig. Skriv svaret for hånd først, og åpne fasiten etterpå.</p>
+
+<h2>Oppskrift på et godt svar</h2>
+<div class="rec">
+<div><b>Definer</b>Forklar begrepet med én setning.</div>
+<div><b>Forklar</b>Hvordan virker det, og hvorfor?</div>
+<div><b>Eksempel</b>Ett konkret fra boka: Syria, Rwanda, Malala.</div>
+<div><b>Drøft</b>«På den ene siden … på den andre siden …»</div>
+<div><b>Konkluder</b>Én setning med din vurdering.</div>
+</div>
+<p class="ex" style="margin-top:8px">Kortsvar trenger bare punkt 1–3. Drøftingsoppgaver trenger alle fem. Ordene <b>gjør rede for</b> betyr forklar, <b>drøft</b> betyr vis flere sider.</p>
+
+<h2>Kortsvar</h2>
+<div id="wShort"></div>
+<h2>Drøfting og langsvar</h2>
+<div id="wLong"></div>
+</section>
+
+</main>
+
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var $=function(s){return document.querySelector(s)};
+var store={get:function(k,d){try{var v=localStorage.getItem('vs_'+k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem('vs_'+k,JSON.stringify(v))}catch(e){}}};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+
+/* Visninger */
+var views=['start','kap14','kap15','begreper','quiz','skriv'];
+function show(){var h=location.hash.replace('#','');if(views.indexOf(h)<0)h='start';
+ views.forEach(function(v){document.getElementById(v).classList.toggle('on',v===h)});
+ document.querySelectorAll('.tabs a').forEach(function(a){var on=a.getAttribute('href')==='#'+h;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ window.scrollTo(0,0);stats()}
+window.addEventListener('hashchange',show);
+
+/* Vetosimulator */
+var vb=document.querySelectorAll('#veto button');
+vb.forEach(function(b){b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('small').textContent=on?'VETO':'ja';
+ var no=[];vb.forEach(function(x){if(x.getAttribute('aria-pressed')==='true')no.push(x.firstChild.textContent)});
+ var r=$('#vetoRes');if(no.length){r.className='res bad';r.textContent='Blokkert. Veto fra '+no.join(' og ')+'. 14 ja-stemmer hjelper ikke.'}else{r.className='res ok';r.textContent='Vedtatt. FN kan gripe inn.'}})});
+
+/* Små flervalg i teksten */
+document.querySelectorAll('.mc').forEach(function(m){var bs=m.querySelectorAll('.mo button');bs.forEach(function(b){b.addEventListener('click',function(){
+ if(b.hasAttribute('data-ok')){b.classList.add('ok');m.classList.add('ans');bs.forEach(function(x){x.disabled=true})}else{b.classList.add('bad');b.disabled=true}})})});
+
+/* Sortering */
+var SORT=shuffle([['Ytringsfrihet','s'],['Religionsfrihet','s'],['Rett til privatliv','s'],['Stemmerett','p'],['Rettssikkerhet','p'],['Rett til arbeid','o'],['Rett til utdanning','o'],['Sosial trygghet','o'],['En viss levestandard','o']]);
+var si=0,sok=0,CN={s:'sivil',p:'politisk',o:'økonomisk, sosial eller kulturell'};
+function sortShow(){if(si>=SORT.length){$('#sortItem').textContent=sok+' av '+SORT.length+' riktige på første forsøk';$('#sortFb').className='fb';$('#sortFb').textContent='Trykk på en knapp for å spille igjen.';return}$('#sortItem').textContent=SORT[si][0]}
+var first=true;
+document.querySelectorAll('#sort button').forEach(function(b){b.addEventListener('click',function(){
+ if(si>=SORT.length){SORT=shuffle(SORT);si=0;sok=0;first=true;$('#sortFb').textContent='';sortShow();return}
+ var f=$('#sortFb');if(b.dataset.c===SORT[si][1]){if(first)sok++;f.className='fb ok';f.textContent='Riktig. '+SORT[si][0]+' er en '+CN[SORT[si][1]]+' rettighet.';si++;first=true;sortShow()}
+ else{first=false;f.className='fb bad';f.textContent='Ikke helt. Tips: Skal staten la deg være i fred, la deg delta, eller gi deg noe?'}})});
+sortShow();
+
+/* Begrepskort */
+var CARDS=[
+['Stat','Et avgrenset geografisk område som styrer seg selv.'],
+['Suveren stat','En stat som bestemmer over eget landområde og naturressurser, vedtar egne lover og utpeker egen regjering.'],
+['Statssuverenitetsprinsippet','Prinsippet i FN-pakten om at suverene stater har rett til å styre seg selv, uten innblanding fra andre.'],
+['Internasjonale avtaler','Avtaler mellom stater for å hindre krig eller løse felles problemer. Ikke bindende som norsk lov, men brudd gir kritikk og tap av støtte.'],
+['Internasjonale organisasjoner','Organisasjoner med stater som medlemmer. FN er den viktigste.'],
+['Militær makt','Makt gjennom våpen og soldater. Virker både ved bruk, ved trussel og ved å tilby beskyttelse.'],
+['Økonomisk makt','Makt gjennom rikdom: straffe med sanksjoner eller belønne med støtte, lån og investeringer.'],
+['Definisjonsmakt','Evnen til å påvirke andres tanker, verdier og følelser. Eksempel: amerikansk populærkultur, trollfabrikker.'],
+['Trollfabrikker','Steder der folk jobber med å spre falske nyheter og innlegg i sosiale medier for å skape splittelse i andre land.'],
+['FN-pakten','FNs «grunnlov». Alle medlemsland må skrive under. Bygger på statssuverenitetsprinsippet.'],
+['Sikkerhetsrådet','FN-organet med ansvar for fred og sikkerhet. 15 medlemmer, 5 faste. Bare det kan vedta at FN skal gripe inn.'],
+['Vetorett','Retten de fem faste medlemmene (USA, Kina, Russland, Frankrike, Storbritannia) har til å stoppe et vedtak alene.'],
+['Fredsbevarende styrker','FN-soldater som overvåker en våpenhvile og står som skjold mellom partene. Begge parter må godta dem.'],
+['Sanksjoner','Økonomiske straffetiltak, for eksempel forbud mot handel eller våpensalg, for å presse et land.'],
+['Ansvar for å beskytte','FN-prinsipp fra 2005: FN kan gripe inn når en stat ikke beskytter egen befolkning mot folkemord, krigsforbrytelser og etnisk rensing.'],
+['Borgerkrig','Væpnet konflikt mellom grupper inni et land, eller mellom myndighetene og deler av befolkningen.'],
+['Terrorisme','Bevisste voldelige aksjoner for å fremme en politisk sak ved å skape frykt. Rammer oftest sivile.'],
+['Overnasjonalitet','Når en internasjonal organisasjon kan ta avgjørelser alle medlemmene må følge, også de som er imot. Eksempel: EU.'],
+['Globalisering','Utviklingen der mennesker, penger, informasjon og ideer krysser grenser stadig mer, og verden blir mer sammenknyttet og avhengig av hverandre.'],
+['Klimakonvensjonen','FN-avtale fra 1992 der landene ble enige om å samarbeide for å stabilisere utslippene av klimagasser.'],
+['Kyoto-avtalen','Avtale fra 1997: industrilandene skulle kutte utslipp med 5 % fra 1990-nivå innen 2012.'],
+['Paris-avtalen','Avtale fra 2015: maks 2 grader, helst 1,5. Alle land setter nasjonale mål som fornyes og skjerpes hvert femte år.'],
+['Menneskerettigheter','Grunnleggende rettigheter og friheter alle mennesker har, som beskytter mot overgrep og undertrykking.'],
+['Universelle','At menneskerettighetene gjelder alle mennesker overalt, uansett kjønn, religion, kultur eller handlinger.'],
+['Verdenserklæringen','FNs erklæring om menneskerettighetene fra 1948. 30 artikler. Viktigste grunndokument, men ikke rettslig bindende.'],
+['Konvensjon','En avtale som er bindende for landene som godkjenner den. Mer forpliktende enn en erklæring.'],
+['Sivile rettigheter','Rettigheter som beskytter mot overgrep fra myndighetene: ytringsfrihet, religionsfrihet, privatliv.'],
+['Politiske rettigheter','Rettigheter som handler om deltakelse og rettferdig behandling: stemmerett og rettssikkerhet.'],
+['Økonomiske, sosiale og kulturelle rettigheter','Rett til ytelser fra staten: arbeid, utdanning, sosial trygghet, en viss levestandard.'],
+['Den europeiske menneskerettskonvensjonen','Europeisk avtale fra 1950. Bindende og del av norsk lov. Beskytter mest sivile rettigheter.'],
+['Urfolk','Folkegruppe som bodde i et område før andre bosatte seg der og opprettet en stat. Eksempel: samene.'],
+['Menneskerettsbrudd','Når en stat ikke gjør det som står i menneskerettskonvensjonene den har forpliktet seg til.'],
+['Ytringsfrihet','Friheten til å uttrykke seg i ord eller handling. Forutsetning for demokrati.'],
+['Informasjonsfrihet','Friheten til å motta andres ytringer. En del av ytringsfriheten.']
+];
+var known=store.get('known',[]).filter(function(t){return CARDS.some(function(c){return c[0]===t})});
+var deck=[],flip=false;
+function fcBuild(){deck=shuffle(CARDS.filter(function(c){return known.indexOf(c[0])<0}));flip=false;fcShow()}
+function fcShow(){var b=$('#fc');b.textContent='';$('#fcBar').style.width=(100*known.length/CARDS.length)+'%';
+ $('#fcCount').textContent='Du kan '+known.length+' av '+CARDS.length+'. '+deck.length+' igjen i bunken.';
+ if(!deck.length){b.appendChild(el('span','t','Du kan alle kortene'));b.appendChild(el('small',null,'Start på nytt for en siste repetisjon før prøven.'));return}
+ if(!flip){b.appendChild(el('span','t',deck[0][0]));b.appendChild(el('small',null,'Forklar høyt, og trykk for å snu'))}
+ else{b.appendChild(el('span','d',deck[0][1]));b.appendChild(el('small',null,deck[0][0]))}}
+$('#fc').addEventListener('click',function(){if(deck.length){flip=!flip;fcShow()}});
+$('#fcYes').addEventListener('click',function(){if(!deck.length)return;known.push(deck.shift()[0]);store.set('known',known);flip=false;fcShow();stats()});
+$('#fcNo').addEventListener('click',function(){if(!deck.length)return;var c=deck.shift();deck.splice(Math.min(3,deck.length),0,c);flip=false;fcShow()});
+$('#fcReset').addEventListener('click',function(){known=[];store.set('known',known);fcBuild();stats()});
+fcBuild();
+
+/* Quiz: [spørsmål, [alternativer], riktig indeks, forklaring] */
+var QS=[
+['Hvorfor beskrives verdenssamfunnet ofte som kaotisk?',['Fordi det mangler felles lover og et maktapparat som kan håndheve dem','Fordi FN bestemmer for mye','Fordi det finnes for mange internasjonale domstoler','Fordi alle land har like mye makt'],0,'Ingen står over statene. Det finnes ikke noe verdensstorting, verdenspoliti eller domstoler som tilsvarer de norske.'],
+['Hva kjennetegner en suveren stat?',['Den er medlem av EU','Den styrer seg selv: eget område, egne lover, egen regjering','Den har vetorett i FN','Den har egen hær'],1,'Suveren betyr selvstyrt. Staten bestemmer over landområde og naturressurser, vedtar lover og utpeker regjering.'],
+['Kina gir lån og investeringer til afrikanske land for å få tilgang til råvarer. Hvilken maktform er det?',['Militær makt','Definisjonsmakt','Økonomisk makt','Vetomakt'],2,'Økonomisk makt kan brukes som straff (sanksjoner) og som belønning (støtte og lån). Dette er belønning.'],
+['Hva er definisjonsmakt?',['Makt til å bestemme landegrenser','Evnen til å påvirke andres tanker, verdier og følelser','Retten til å tolke FN-pakten','Makt til å definere hvem som er medlem av FN'],1,'Definisjonsmakt virker best når de som påvirkes, ikke merker det. Eksempler: populærkultur, religion, trollfabrikker.'],
+['Når ble FN opprettet, og hvorfor?',['1918, for å straffe Tyskland','1945, for å hindre nye kriger','1951, for å fjerne toll','1992, for å stoppe klimaendringene'],1,'FN ble opprettet i 1945 da andre verdenskrig gikk mot slutten. 51 land var med fra starten.'],
+['Hvilke fem land har vetorett i Sikkerhetsrådet?',['USA, Kina, Russland, Frankrike og Storbritannia','USA, Kina, Russland, Tyskland og Japan','USA, Russland, India, Frankrike og Storbritannia','USA, Kina, Russland, Tyskland og Frankrike'],0,'De fem faste medlemmene. Tyskland, Japan og India er ikke blant dem.'],
+['Hva skjer hvis ett fast medlem stemmer nei i Sikkerhetsrådet?',['Flertallet bestemmer likevel','Saken går til Generalforsamlingen, som avgjør','Vedtaket stoppes, selv om alle andre stemmer ja','Landet mister plassen sin'],2,'Det er dette som er vetorett. Slik ble FN handlingslammet i Syria, der Russland og Kina la ned veto.'],
+['Hva er det første virkemiddelet FN bruker i en konflikt?',['Sanksjoner','Militær makt','Fredsbevarende styrker','Diplomati'],3,'Første steg er alltid å få partene til forhandlingsbordet, ofte med en spesialutsending som mekler.'],
+['Hva viser folkemordet i Rwanda i 1994 om FN?',['At vetoretten blir misbrukt','At FN ikke har egen hær og er avhengig av at medlemslandene stiller opp','At sanksjoner ikke virker','At FN griper inn for ofte'],1,'Styrken ble redusert rett før folkemordet, og landene ville ikke sende flere soldater. Rundt 800 000 ble drept.'],
+['Hva sier prinsippet «ansvar for å beskytte» fra 2005?',['At stater skal beskytte grensene sine','At FN kan gripe inn når en stat ikke beskytter egen befolkning mot grove overgrep','At Nato skal beskytte alle FN-land','At rike land skal beskytte fattige land mot klimaendringer'],1,'Prinsippet gjør et unntak fra statssuvereniteten ved folkemord, krigsforbrytelser og etnisk rensing.'],
+['Hvorfor ble forløperen til EU opprettet i 1951?',['For å konkurrere med USA','For å bygge bro over gamle motsetninger og hindre ny krig i Europa','For å få felles valuta','For å stoppe innvandring'],1,'Særlig Frankrike og Tyskland skulle knyttes sammen. EU fikk Nobels fredspris i 2012 for dette.'],
+['Hva betyr overnasjonalitet?',['At alle land må være enige før noe vedtas','At en organisasjon kan ta avgjørelser som alle medlemmene må følge','At et land har kolonier','At FN står over EU'],1,'I EU avgjøres flere saker med flertall, og vedtaket gjelder også landene som stemte imot.'],
+['Hva er globalisering?',['At alle land får samme styresett','At mennesker, penger, informasjon og ideer krysser grenser stadig mer, og verden knyttes tettere sammen','At jordas temperatur stiger','At FN får mer makt'],1,'Følgen er mer samhandling, men også at land blir mer avhengige av hverandre.'],
+['Hva er temperaturmålet i Paris-avtalen?',['Maks 5 grader','Maks 2 grader, helst 1,5','Null utslipp i 2020','5 % kutt fra 1990-nivå'],1,'5 % kutt fra 1990-nivå var Kyoto-avtalen. Paris: maks 2 grader, helst 1,5.'],
+['Hva er en viktig forskjell mellom Kyoto-avtalen og Paris-avtalen?',['Kyoto gjaldt alle land, Paris bare industriland','Kyoto påla industrilandene kutt, i Paris forplikter alle land seg','Kyoto handlet om handel','Paris er ikke vedtatt ennå'],1,'I Paris bidrar også fattige land, men industrilandene skal ta de største kuttene og gi støtte.'],
+['Hvorfor er det vanskelig for land å bli enige om klimatiltak?',['Fordi forskerne er uenige om klimaendringene','Fordi kutt koster, ingen kan tvinge suverene stater, og alle venter på de andre','Fordi FN forbyr klimaavtaler','Fordi bare rike land rammes'],1,'Land konkurrerer og tenker på egne interesser. Politikere vil også bli gjenvalgt.'],
+['Hva betyr det at menneskerettighetene er universelle?',['At de er vedtatt i universet','At de gjelder alle mennesker overalt, uansett hvem de er og hva de har gjort','At de bare gjelder i FN-land','At de er like viktige alle sammen'],1,'Derfor gjelder de også for en som har begått grusomme handlinger, som i Breivik-saken.'],
+['Hva er riktig om FNs verdenserklæring fra 1948?',['Den er rettslig bindende for alle land','Den er det viktigste grunndokumentet, men ikke rettslig bindende','Den gjelder bare Europa','Den ble erstattet av EMK'],1,'Fordi erklæringen ikke er bindende, er rettighetene tatt inn i konvensjoner, som er det.'],
+['Hva skiller en konvensjon fra en erklæring?',['En konvensjon er bindende for landene som godkjenner den','En konvensjon er kortere','En erklæring gjelder flere land','Det er ingen forskjell'],0,'Stater som bryter en konvensjon, kan klages inn til FN.'],
+['Hvilken av disse er en økonomisk, sosial eller kulturell rettighet?',['Stemmerett','Ytringsfrihet','Rett til utdanning','Rettssikkerhet'],2,'Disse rettighetene gir deg rett til noe fra staten: arbeid, utdanning, sosial trygghet, levestandard.'],
+['Hvorfor kan Den europeiske menneskerettskonvensjonen brukes i norske domstoler?',['Fordi Norge er medlem av EU','Fordi den er tatt inn i norsk lovgivning','Fordi FN har bestemt det','Den kan ikke det'],1,'Derfor kunne Oslo tingrett dømme staten i saken Breivik reiste.'],
+['Hva er et urfolk?',['En folkegruppe som har flyttet til et nytt land','En folkegruppe som bodde i et område før andre kom og opprettet en stat','Alle minoriteter i et land','Folk som lever uten stat'],1,'Samene er urfolk. Urfolk har særlige rettigheter til språk, medbestemmelse og land og vann.'],
+['Hva er hovedkritikken mot at menneskerettighetene er universelle?',['At de er for gamle','At de bygger på en vestlig idé om individet, mens mange kulturer vektlegger fellesskapet','At de ikke nevner barn','At FN ikke har vedtatt dem'],1,'Kritikerne mener de overser grunnleggende kulturforskjeller. Likevel har rettighetene bred støtte i hele verden.'],
+['Når begår en stat et menneskerettsbrudd?',['Når en innbygger bryter loven','Når staten ikke gjør det som står i konvensjonene den har forpliktet seg til','Når staten går til krig','Bare når en domstol har dømt staten'],1,'Det er staten som har plikten. Brudd skjer oftest i stater uten demokrati, men også i demokratier.'],
+['Hvilken rettighet handler historien om Malala om?',['Ytringsfrihet','Retten til utdanning','Retten til arbeid','Religionsfrihet'],1,'Hun ble skutt fordi hun ville gå på skole. Rett til utdanning står i artikkel 26 i Verdenserklæringen.'],
+['Hva fikk Norge kritikk for av FN i 2018?',['Dødsstraff','For dårlig omsorg for enslige mindreårige asylsøkere og vern av kvinner mot vold','Mangel på ytringsfrihet','Barnearbeid'],1,'Poenget i boka: også land som er blant de beste, bryter menneskerettighetene.'],
+['Hvorfor er ytringsfrihet en forutsetning for demokrati?',['Fordi den gir alle rett til arbeid','Fordi vi må kunne utveksle meninger, delta i debatt og få informasjon for å stemme','Fordi den hindrer krig','Fordi den står først i Grunnloven'],1,'Uten fri meningsutveksling og informasjon kan ikke velgerne ta reelle valg.']
+];
+var qd=[],qi=0,qok=0,wrong=[];
+function qStart(list){qd=shuffle(list||QS);qi=0;qok=0;wrong=[];qShow()}
+function qShow(){var box=$('#qBox');box.textContent='';$('#qBar').style.width=(100*qi/qd.length)+'%';
+ if(qi>=qd.length){var pct=Math.round(100*qok/qd.length);box.appendChild(el('h3',null,qok+' av '+qd.length+' riktige ('+pct+' %)'));
+  box.appendChild(el('p',null,pct>=80?'Dette sitter. Gå videre til skriveoppgavene.':'Ta feilene en gang til. Les forklaringen nøye, den er svaret du trenger på prøven.'));
+  if(qd.length===QS.length){var best=store.get('best',0);if(pct>best)store.set('best',pct)}
+  var r=el('div','row');if(wrong.length){var b1=el('button','btn pri','Ta de '+wrong.length+' feilene på nytt');b1.type='button';var w=wrong.slice();b1.onclick=function(){qStart(w)};r.appendChild(b1)}
+  var b2=el('button','btn','Hele quizen på nytt');b2.type='button';b2.onclick=function(){qStart()};r.appendChild(b2);box.appendChild(r);stats();return}
+ var q=qd[qi];box.appendChild(el('p','ex','Spørsmål '+(qi+1)+' av '+qd.length));box.appendChild(el('h3',null,q[0]));
+ var o=el('div','opts');var order=shuffle([0,1,2,3]);
+ order.forEach(function(ix){var b=el('button',null,q[1][ix]);b.type='button';b.onclick=function(){
+   o.querySelectorAll('button').forEach(function(x){x.disabled=true});
+   var right=ix===q[2];if(right)qok++;else{wrong.push(q);b.classList.add('bad')}
+   o.querySelectorAll('button').forEach(function(x,k){if(order[k]===q[2])x.classList.add('ok')});
+   var w=el('div','why');w.appendChild(el('b',null,right?'Riktig. ':'Feil. '));w.appendChild(document.createTextNode(q[3]));box.appendChild(w);
+   var n=el('button','btn pri',qi+1<qd.length?'Neste spørsmål':'Se resultatet');n.type='button';n.style.marginTop='10px';n.onclick=function(){qi++;qShow()};box.appendChild(n);n.focus()};
+  o.appendChild(b)});box.appendChild(o)}
+qStart();
+
+/* Skriveoppgaver: [id, kapittel, oppgave, [fasitpunkter]] */
+var WS=[
+['s1','14','Hva kjennetegner en suveren stat, og hva menes med statssuverenitetsprinsippet?',['En suveren stat styrer seg selv: bestemmer over eget landområde og naturressurser, vedtar egne lover og utpeker egen regjering.','Statssuverenitetsprinsippet står i FN-pakten og sier at suverene stater har rett til å styre seg selv uten innblanding.','Få med: Derfor er det vanskelig for FN å gripe inn i borgerkriger.']],
+['s2','14','Hva er de viktigste formene for makt i verdenssamfunnet?',['Militær makt: våpen, trusler og beskyttelse. Eksempel: USA i Nato.','Økonomisk makt: sanksjoner (Russland etter Krim) eller støtte (Kina i Afrika).','Definisjonsmakt: påvirke tanker og verdier. Eksempel: amerikansk populærkultur, trollfabrikker.']],
+['s3','14','Hvilke virkemidler har FN for å hindre krig og trygge freden?',['Diplomati og mekling (alltid først).','Fredsbevarende styrker som overvåker våpenhvile, med partenes samtykke.','Sanksjoner, altså økonomisk press.','Militær makt i noen få tilfeller.','Fredsbygging etter krigen: avvæpning, gjenoppbygging, valg.']],
+['s4','14','Hva ligger i FNs prinsipp om ansvar for å beskytte?',['Vedtatt i 2005.','FN har rett til å gripe inn, om nødvendig militært, når en stat ikke beskytter egen befolkning mot grove brudd på menneskerettighetene.','Grove brudd: folkemord, krigsforbrytelser, etnisk rensing.','Bakgrunn: Rwanda. Prinsippet er et unntak fra statssuvereniteten.']],
+['s5','14','Hvilke land har vetorett i Sikkerhetsrådet, og hva betyr vetoretten?',['USA, Kina, Russland, Frankrike og Storbritannia. De er faste medlemmer.','Stemmer ett av dem imot, kan ikke FN gripe inn, selv om de 14 andre stemmer for.','Følge: FN blir handlingslammet når stormaktene har egne interesser. Eksempel: Syria.']],
+['s6','14','På hvilke måter har EU vokst og utviklet seg siden 1951?',['Nye medlemsland: fra 6 til 27.','Nye oppgaver: fra tollfrihet til jordbruk, politi, utenriks- og sikkerhetspolitikk.','Tettere og mer forpliktende samarbeid: fra krav om enighet til flertallsvedtak, altså overnasjonalitet.']],
+['s7','14','Hva menes med overnasjonalitet?',['At en internasjonal organisasjon kan ta avgjørelser som alle medlemmene er forpliktet til å følge, også de som er imot.','Eksempel: flertallsavstemninger i EU.','Følge: landene gir fra seg noe selvstyre. Derfor likner EU på noen områder mer på en stat.']],
+['s8','14','Hva menes med globalisering?',['En utvikling der mennesker fra ulike deler av verden knyttes stadig tettere sammen.','Mennesker, penger, informasjon og ideer krysser grensene oftere og i større mengder.','Følge: mer samhandling, men også mer gjensidig avhengighet og større behov for å løse problemer sammen.']],
+['s9','14','Hva er FNs klimakonvensjon?',['En avtale fra 1992 der landene ble enige om å samarbeide for å stabilisere utslippene av klimagasser.','Den startet de årlige klimamøtene, som førte til Kyoto-avtalen (1997) og Paris-avtalen (2015).']],
+['s10','14','Hva er de viktigste vedtakene i Paris-avtalen?',['Temperaturen skal ikke stige mer enn 2 grader, helst 1,5.','Alle land setter ambisiøse nasjonale mål. Avtalen bestemmer ikke kuttene for hvert land.','Målene fornyes hvert femte år og skal skjerpes.','Fattige land bidrar også, men industrilandene tar de største kuttene og gir økonomisk støtte.']],
+['s11','15','Hva ligger i begrepet menneskerettigheter, og hva betyr det at de er universelle?',['Grunnleggende rettigheter og friheter som beskytter mennesker mot overgrep og undertrykking.','Eksempler: rett til liv, ytringsfrihet, trosfrihet, frihet fra tortur, rett til arbeid og helse.','Universelle: gjelder alle mennesker, uavhengig av kjønn, klasse, legning, etnisitet og religion, også dem som har gjort grusomme ting (Breivik-saken).']],
+['s12','15','Hva er FN-konvensjonen om sivile og politiske rettigheter og FN-konvensjonen om økonomiske, sosiale og kulturelle rettigheter?',['Sivile og politiske: regler som sikrer mennesker mot overgrep fra egne myndigheter. Ytringsfrihet, religionsfrihet, privatliv, stemmerett, rettssikkerhet.','Økonomiske, sosiale og kulturelle: regler som gir rett til ytelser fra staten. Arbeid, utdanning, sosial trygghet, en viss levestandard.','Begge er bindende for landene som har godkjent dem.']],
+['s13','15','Hva er forskjellen på Verdenserklæringen om menneskerettighetene og Den europeiske menneskerettskonvensjonen?',['Verdenserklæringen: FN, 1948, hele verden, 30 artikler, ikke rettslig bindende.','EMK: 1950, europeiske land, bindende, tatt inn i norsk lov.','EMK kan brukes i norske domstoler og i Den europeiske menneskerettsdomstolen.']],
+['s14','15','Hva er et urfolk, og hvorfor har de krav på særlig beskyttelse?',['En folkegruppe som holdt til i et område før andre bosatte seg der og opprettet en stat. Eksempel: samene.','De er oftest minoriteter og får lite innflytelse gjennom det politiske systemet.','Språk og livsform står i fare for å bli slukt av flertallskulturen. Noen urfolk blir forfulgt.','Rettigheter: undervisning på eget språk, medbestemmelse, land og vann. I Norge: Sametinget og finnmarksloven.']],
+['s15','15','Hva er et menneskerettsbrudd? Gi eksempler.',['En stat begår et menneskerettsbrudd når den ikke gjør det som står i konvensjonene den har forpliktet seg til.','Eksempler fra boka: jenter nektes skole (Malala, rett til utdanning), barnearbeid i koboltgruver (barnekonvensjonen), begrensninger på trosfrihet, dødsstraff.','Norge: kritikk fra FN i 2018 om enslige mindreårige asylsøkere.']],
+['l1','14','Drøft om FN er et effektivt redskap for fred.',['Innledning: FN ble opprettet i 1945 for å hindre krig. Forklar kort Sikkerhetsrådet.','På den ene siden: 71 fredsbevarende operasjoner, mange konflikter løst med forhandlinger, færre store kriger og færre drepte enn før 1945. Mange virkemidler.','På den andre siden: vetoretten lammer FN (Syria). Ingen egen hær, avhengig av medlemslandenes vilje (Rwanda). De fleste kriger er borgerkriger, og suverenitetsprinsippet står i veien.','Nyanse: «ansvar for å beskytte» fra 2005 er et forsøk på å løse det siste problemet.','Konklusjon: FN er nyttig, men ikke et allmektig verdenspoliti. FN blir bare så sterkt som stormaktene tillater.']],
+['l2','14','Hvorfor er det så vanskelig for verdens land å bli enige om å løse klimautfordringen?',['Innledning: klima er et globalt problem ingen kan løse alene. Det krever samarbeid.','Verdenssamfunnet mangler en myndighet som kan tvinge suverene stater.','Land konkurrerer og tenker på egne interesser. Kutt koster, og landene er uenige om fordelingen (Brasil og regnskogen, Norge og olja).','Politikere vil bli gjenvalgt og unngår upopulære valg. Alle venter på at andre går først.','Likevel: Klimakonvensjonen, Kyoto og Paris viser at samarbeid er mulig. Paris løser fordelingen ved at rike land kutter mest og betaler støtte.','Konklusjon: det er vanskelig på grunn av makt og egeninteresse, men avtalene viser gradvis framgang.']],
+['l3','14','Drøft påstanden: «EU er et fredsprosjekt.»',['Innledning: EU startet i 1951 for å hindre ny krig mellom blant andre Frankrike og Tyskland.','For: ingen alvorlige væpnede konflikter i EU-området siden andre verdenskrig. Nobels fredspris i 2012. Bedre å krangle ved et bord enn på en slagmark.','Mot / sprekker: uenighet under flyktningkrisa i 2015, populistiske partier mot EU, brexit. Overnasjonalitet oppleves som tap av selvstyre.','Konklusjon: EU har lyktes med å bevare freden mellom medlemmene, men samarbeidet er under press.']],
+['l4','14','Bør statssuvereniteten vike når en stat begår overgrep mot egen befolkning?',['Definer statssuverenitetsprinsippet og «ansvar for å beskytte».','For inngrep: verden kan ikke se på folkemord (Rwanda, 800 000 drept). Menneskerettighetene er universelle.','Mot inngrep: suverenitet beskytter små stater mot stormakter. Fare for at mektige land bruker «beskyttelse» som påskudd. Vetoretten gjør uansett at det brukes ulikt.','Konklusjon: din vurdering, for eksempel at inngrep bør være mulig ved de groveste bruddene, men bare med FN-vedtak.']],
+['l5','15','Drøft om menneskerettighetene er universelle.',['Definer: universelle betyr at de gjelder alle, overalt.','For: bygger på behov alle mennesker har. Vedtatt av FN, og alle 193 land har sluttet seg til Verdenserklæringen. Stor støtte på tvers av kulturer.','Mot: ideen er europeisk. Vekt på individet, mens mange kulturer vektlegger plikter overfor fellesskapet, stammen eller religionen.','Bruk et eksempel: Breivik-saken viser hva universell betyr i praksis. Malala viser hvorfor rettighetene trengs uansett kultur.','Konklusjon: de har vestlig opphav, men bred støtte, og behovet for vern mot overgrep er felles.']],
+['l6','15','Gjør rede for hvordan menneskerettighetene er beskyttet, fra FN til norsk lov.',['Verdenserklæringen 1948: grunndokumentet, ikke bindende.','FN-konvensjonene: bindende. Sivile og politiske, og økonomiske, sosiale og kulturelle. Pluss barn, kvinner, tortur, urfolk.','EMK 1950: bindende i Europa og tatt inn i norsk lov.','Norske domstoler kan dømme staten (Breivik-saken). Saker kan gå til Den europeiske menneskerettsdomstolen (rundt 1600 saker mot Norge).','Svakhet: FN kan kritisere, men har lite makt til å tvinge stater.']],
+['l7','15','«Norge er flinkest i klassen på menneskerettigheter.» Drøft påstanden.',['For: Norge er blant de mest demokratiske landene og respekterer rettighetene i stor grad. Demokrati og menneskerettigheter henger sammen.','Mot: rundt 1600 saker i menneskerettsdomstolen, og Norge er dømt flere ganger. FN-kritikk i 2018 (enslige mindreårige asylsøkere, vold mot kvinner). Sara-saken og konflikter med samene.','Konklusjon: Norge er blant de beste, men ikke feilfritt. Derfor trengs domstoler og kontroll også her.']]
+];
+var done=store.get('done',[]);
+WS.forEach(function(w){var d=el('details','wq');if(done.indexOf(w[0])>=0)d.classList.add('done');
+ var s=el('summary');s.appendChild(el('span','chip','Kap '+w[1]));s.appendChild(el('span',null,w[2]));var st=el('span','st',done.indexOf(w[0])>=0?'Øvd':'');s.appendChild(st);d.appendChild(s);
+ var inn=el('div','in');inn.appendChild(el('p','ex','Et godt svar inneholder:'));var ul=el('ul');w[3].forEach(function(p){ul.appendChild(el('li',null,p))});inn.appendChild(ul);
+ var r=el('div','row');var b=el('button','btn g','Jeg fikk med det viktigste');b.type='button';
+ b.onclick=function(){var i=done.indexOf(w[0]);if(i<0){done.push(w[0]);d.classList.add('done');st.textContent='Øvd'}else{done.splice(i,1);d.classList.remove('done');st.textContent=''}store.set('done',done);stats()};
+ r.appendChild(b);inn.appendChild(r);d.appendChild(inn);
+ (w[0].charAt(0)==='s'?$('#wShort'):$('#wLong')).appendChild(d)});
+
+function stats(){$('#sBeg').textContent=known.length+'/'+CARDS.length;var b=store.get('best',0);$('#sQuiz').textContent=b?b+' %':'–';$('#sSkriv').textContent=done.length+'/'+WS.length}
+show();
+})();
+</script>
+</body>
+</html>
