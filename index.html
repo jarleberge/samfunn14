@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prøveøving Verdenssamfunnet</title>
-<meta name="claude:search" content="Øvingsside på norsk for samfunnsfag på videregående, kapittel 14 Konflikt og samarbeid i verdenssamfunnet og kapittel 15 Menneskerettighetene. Korte forklaringer med figurer, tidslinje, vetosimulator for Sikkerhetsrådet, sorteringsspill for rettigheter, begrepskort, flervalgsquiz og skriveoppgaver med fasit. Studieguide og repetisjon før skriftlig prøve om FN, EU, makt, klimaavtaler og menneskerettigheter.">
+<meta name="claude:search" content="Øvingsside på norsk for samfunnsfag på videregående, kapittel 14 Konflikt og samarbeid i verdenssamfunnet og kapittel 15 Menneskerettighetene. Har to moduser: lesemodus med et kort lesehefte som også kan lagres som PDF, og interaktiv modus. Korte forklaringer med figurer, tidslinje, vetosimulator for Sikkerhetsrådet, sorteringsspill for rettigheter, begrepskort, flervalgsquiz og skriveoppgaver med fasit. Studieguide og repetisjon før skriftlig prøve om FN, EU, makt, klimaavtaler og menneskerettigheter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
@@ -29,6 +29,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .tabs{max-width:720px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
 .tabs a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:15px}
+.modes{max-width:720px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:10px 16px 0}
+.modes a{text-align:center;text-decoration:none;color:var(--ink);font-family:var(--disp);font-weight:800;padding:9px 6px;border:2px solid var(--ink);background:var(--card)}
+.modes a:first-child{border-radius:10px 0 0 10px}.modes a:last-child{border-radius:0 10px 10px 0;border-left:0}
+.modes a.on{background:var(--ink);color:var(--bg)}
+.reading .tabs{display:none}.reading .modes{padding-bottom:10px}
 .tabs a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .js section.view{display:none}.js section.view.on{display:block}
 section.view{padding-top:26px}
@@ -53,7 +58,7 @@ ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
 .tile span{font-size:15px}
 </style>
 
-<div class="top"><nav class="tabs" aria-label="Deler">
+<div class="top"><div class="modes" role="group" aria-label="Modus"><a href="#les" id="mLes">Lesemodus</a><a href="#start" id="mInt">Interaktiv modus</a></div><nav class="tabs" aria-label="Deler">
 <a href="#start">Start</a><a href="#kap14">Kap 14</a><a href="#kap15">Kap 15</a><a href="#begreper">Begreper</a><a href="#quiz">Quiz</a><a href="#skriv">Skriv</a>
 </nav></div>
 
@@ -87,6 +92,8 @@ ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
 <div class="stat"><b id="sQuiz">–</b><span>beste quizresultat</span></div>
 <div class="stat"><b id="sSkriv">–</b><span>skriveoppgaver øvd</span></div>
 </div>
+
+<div class="card"><h3>To måter å bruke siden på</h3><p><b>Lesemodus:</b> hele pensum som ett kort lesehefte, også som PDF. <b>Interaktiv modus:</b> korte kort med figurer, oppgaver, begrepskort og quiz. Les først hvis du har tid, og øv etterpå.</p><p><a href="#les" style="font-weight:700;color:var(--k14)">Åpne leseheftet →</a></p></div>
 
 <h2>Planen</h2>
 <p class="lead">Hver økt tar rundt 45 minutter.</p>
@@ -496,6 +503,263 @@ ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
 <p><a href="#begreper" style="font-weight:700;color:var(--k15)">Videre til begrepskortene →</a></p>
 </section>
 
+<!-- LES -->
+<style>
+.rd h2{font-size:28px;margin:40px 0 0;padding-top:14px;border-top:4px solid var(--ac)}
+.rd h3{font-size:20px;font-weight:800;margin:28px 0 6px}
+.rd h3 small{font-family:var(--body);font-weight:400;font-size:13px;color:var(--mute);margin-left:6px;white-space:nowrap}
+.rd p{margin:8px 0;max-width:66ch}
+.rd li{max-width:64ch}
+.rd .short{font-weight:700}
+.rdtop{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.rdtop a.btn{text-decoration:none;display:inline-block}
+.toc{columns:2;column-gap:20px;font-size:15px;padding:0;list-style:none;margin:10px 0}
+.toc li{margin:0 0 6px;break-inside:avoid}
+.toc a{color:var(--ink)}
+.toc .c{font-weight:700;color:var(--mute);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px;margin:8px 0}
+.dl b{color:var(--ac)}
+#pdfMsg{font-size:14px;color:var(--mute)}
+@media print{
+ .top,.noprint,section.view:not(#les){display:none!important}
+ section#les{display:block!important;padding-top:0}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff;font-size:10.5pt;line-height:1.45}
+ main{max-width:none;padding:0}
+ .rd h2{break-before:page;margin-top:0}
+ .rd h2.first{break-before:auto}
+ .rd h3{break-after:avoid}
+ .word,.short,.cmp,.steps,.pc,.dl,.note,.str,li{break-inside:avoid}
+ .toc a{text-decoration:none}
+}
+@page{size:A4;margin:16mm 15mm}
+</style>
+<section class="view rd" id="les">
+<div class="eyebrow">Lesemodus · Samfunnsfag, del 4</div>
+<h1>Lesehefte: Verdenssamfunnet</h1>
+<p class="lead">Hele pensum fra kapittel 14 og kapittel 15 (til side 291), skrevet kortere og enklere enn boka. Alt som står i boka er med. <b id="rdTime"></b></p>
+<div class="rdtop noprint">
+<a class="btn pri" id="pdfBtn" href="lesehefte.pdf" target="_blank" rel="noopener">Åpne leseheftet som PDF</a>
+<span id="pdfMsg" aria-live="polite"></span>
+</div>
+<p class="ex"><b>Slik leser du:</b> Den blå boksen øverst i hver del er det viktigste. Les den først. Grå bokser forklarer ord. «Eksempel» er det du kan bruke på prøven.</p>
+
+<ul class="toc noprint">
+<li class="c">Kapittel 14</li>
+<li><a href="#les-1">1 Verden har ingen sjef</a></li>
+<li><a href="#les-2">2 Stater og makt</a></li>
+<li><a href="#les-3">3 FN</a></li>
+<li><a href="#les-4">4 Hvorfor FN ikke alltid lykkes</a></li>
+<li><a href="#les-5">5 EU</a></li>
+<li><a href="#les-6">6 Globale utfordringer</a></li>
+<li><a href="#les-7">7 Klima og samarbeid</a></li>
+<li><a href="#les-8">8 Slik analyserer du en konflikt</a></li>
+<li class="c">Kapittel 15</li>
+<li><a href="#les-9">9 Hva er menneskerettigheter?</a></li>
+<li><a href="#les-10">10 Erklæring og konvensjoner</a></li>
+<li><a href="#les-11">11 Urfolk</a></li>
+<li><a href="#les-12">12 Gjelder de alle?</a></li>
+<li><a href="#les-13">13 Brudd på rettighetene</a></li>
+<li><a href="#les-14">14 Ytringsfrihet</a></li>
+</ul>
+
+<h2 class="first">Kapittel 14: Konflikt og samarbeid i verdenssamfunnet</h2>
+<p>Kapitlet svarer på fire spørsmål: Hvorfor kalles verden kaotisk? Hvorfor bestemmer de mektigste? Hva gjør landene for å samarbeide? Hvorfor er det så vanskelig å bli enige?</p>
+
+<h3 id="les-1">1 Verden har ingen sjef <small>s. 263–265</small></h3>
+<p class="short">Mellom land finnes det ingen felles lover og ingen som kan tvinge noen. Derfor teller makt. Men land prøver også å lage orden med avtaler og organisasjoner.</p>
+<p><b>Eksempel: atomknappen.</b> I 2017 hadde Nord-Korea prøvesprengt atomvåpen og sa de hadde raketter som kunne nå USA. Lederen Kim Jong-un sa i nyttårstalen at atomknappen lå på skrivebordet hans. Dagen etter svarte USAs president Donald Trump på Twitter at hans knapp var større og kraftigere, og at den virket. De kalte også hverandre stygge ting. Slik språkbruk er uvanlig mellom statsledere. Eksemplet viser at forholdet mellom land bygger på makt, og at trusler om våpen er en del av spillet.</p>
+<p><b>Fire forskjeller mellom Norge og verdenssamfunnet:</b></p>
+<div class="cmp">
+<div class="h">Norge</div><div class="h">Verden</div>
+<div class="l">Beslutninger</div><div class="c">Folkevalgte på Stortinget bestemmer</div><div class="c x">Ikke noe felles organ som likner Stortinget</div>
+<div class="l">Lover og domstoler</div><div class="c">Lover gjelder alle. Den som bryter dem, kan dømmes</div><div class="c x">Noen internasjonale domstoler finnes, men de har en liten rolle</div>
+<div class="l">Ordensmakt</div><div class="c">Politiet kan bruke makt for å få folk til å følge loven</div><div class="c x">Ikke noe slikt maktapparat</div>
+<div class="l">Fellesskapsfølelse</div><div class="c">Enighet om at uenighet løses fredelig, med debatt og valg</div><div class="c x">Ingen slik enighet om felles verdier</div>
+</div>
+<p><b>Derfor virker verden kaotisk.</b> Hver dag prøver noen å løse konflikter med krig eller trusler om krig. Land klarer ofte ikke å bli enige om felles problemer. De fleste stater tenker først på seg selv.</p>
+<p><b>Men det finnes også orden.</b> To ting demper konfliktene:</p>
+<ul>
+<li><b>Internasjonale avtaler.</b> Land lover hverandre noe, for eksempel å hindre krig. Avtalene er ikke bindende på samme måte som norske lover. Likevel bryter land dem nødig, fordi de da får kraftig kritikk og kan miste støtte de trenger senere.</li>
+<li><b>Internasjonale organisasjoner.</b> Stater er medlemmer. Den viktigste er FN, som jobber for fred, menneskerettigheter, mindre fattigdom og løsninger på klimaproblemene. Heller ikke FN kan alltid stoppe mektige stater, men de fleste tenker seg om to ganger før de går mot FN.</li>
+</ul>
+<p>Verden er altså en balanse mellom <b>konflikt og maktkamp</b> på den ene siden og <b>orden og samarbeid</b> på den andre. Noen perioder vinner samarbeidet. De siste årene har konfliktene vært mest synlige.</p>
+
+<h3 id="les-2">2 Stater og makt <small>s. 265–267</small></h3>
+<p class="short">I verdenspolitikken er det statene som deltar, ikke enkeltmennesker. Statene er ikke likeverdige. Den som har mest makt, bestemmer mest.</p>
+<div class="word"><b>Stat</b> = et avgrenset område som styrer seg selv.<br><b>Suveren stat</b> = en stat som bestemmer over sitt eget landområde og naturressurser, lager egne lover og velger egen regjering.</div>
+<p>I Norge kan du påvirke politikken med stemmeretten. I verdenssamfunnet har enkeltmennesket lite å si. Verden har nesten 200 suverene stater. Kina er størst med rundt 1,36 milliarder innbyggere. Noen øystater i Stillehavet har under 1000. Mellom dem er det ingen politisk likhet.</p>
+<p><b>Det finnes tre viktige former for makt:</b></p>
+<p><b>Militær makt.</b> Den mest direkte formen. I krig vinner den som har flest soldater, de kraftigste våpnene og den beste strategien. Men våpen gir makt også når de ikke brukes: en liten stat kan gi etter bare på grunn av trusselen. En sterk stat får også makt ved å <em>beskytte</em> andre. Eksempel: Norge er med i forsvarsalliansen Nato, der USA er klart sterkest. Fordi Norge er avhengig av USA, har USA mer innflytelse på norsk politikk enn de ellers ville hatt.</p>
+<p><b>Økonomisk makt.</b> Rikdom gir makt. Et rikt land kan <em>straffe</em>: stoppe handel, nekte lån eller stenge tilgangen til viktige ressurser og teknologi. Det kalles økonomiske straffetiltak (sanksjoner). Eksempel: USA og EU innførte straffetiltak mot Russland etter at Russland tok Krim-halvøya fra Ukraina i 2014. Et rikt land kan også <em>belønne</em>. Eksempel: Kina har i flere år gitt hjelp, investeringer og lån til land i Afrika, blant annet for å få tilgang til olje og andre råvarer.</p>
+<p><b>Definisjonsmakt.</b> Evnen til å påvirke hva andre tenker, føler og mener er riktig. Den som påvirker hva folk i et land mener er rett og galt, påvirker også politikken landet fører. Det virker best når folk ikke merker det. Tre eksempler fra boka:</p>
+<ul>
+<li><b>Populærkultur.</b> Amerikansk musikk, film og tv-serier har gitt USA en stor plass i bevisstheten til folk over hele verden, og former ideer om hvordan vi bør leve.</li>
+<li><b>Religion.</b> Spredningen av radikal islamisme har skapt konflikter og omveltninger i Midtøsten og Nord-Afrika, og fikk unge fra Norge og Europa til å reise dit for å delta i krigene.</li>
+<li><b>Sosiale medier.</b> I 2016 avslørte den finske journalisten Jessikka Aro russiske <b>trollfabrikker</b>. Der jobbet mange på skift døgnet rundt med å spre falske nyheter og skrive i kommentarfelt. Målet var å skape splittelse i Europa og USA og få folk til å miste tilliten til sine egne myndigheter.</li>
+</ul>
+
+<h3 id="les-3">3 FN, et redskap for fred <small>s. 267–268</small></h3>
+<p class="short">FN ble opprettet i 1945 for å hindre nye verdenskriger. FN har flere virkemidler, fra forhandlinger til militær makt.</p>
+<p>To verdenskriger på 1900-tallet drepte rundt 100 millioner mennesker. Mot slutten av andre verdenskrig ville lederne lage en organisasjon som kunne sikre freden og straffe dem som brøt den. Resultatet ble De forente nasjoner (FN). FN startet med 51 land. I dag er 193 stater medlemmer, det vil si alle uavhengige stater unntatt Vatikanstaten.</p>
+<div class="word"><b>FN-pakten</b> = FNs «grunnlov», som alle medlemsland må skrive under på.<br><b>Statssuverenitetsprinsippet</b> = suverene stater har rett til å styre seg selv. FN-pakten bygger på dette.</div>
+<p>Hvis en medlemsstat blir truet eller angrepet av en annen, har FN rett til å gripe inn. Slik kan FN beskytte små stater mot større fiender.</p>
+<p><b>FNs fem virkemidler:</b></p>
+<div class="steps">
+<div><b>1 Diplomati.</b> Alltid første steg. FN prøver å få partene til forhandlingsbordet, ofte med en spesialutsending som mekler. Det er gjerne en erfaren tidligere politiker som partene stoler på.</div>
+<div><b>2 Fredsbevarende styrker.</b> Når partene er enige om våpenhvile eller fredsavtale, kan FN sende observatører eller soldater som overvåker den og står som et skjold mellom partene. Begge parter må godta det.</div>
+<div><b>3 Sanksjoner.</b> Hvis partene ikke vil samarbeide, kan FN bruke økonomisk press, for eksempel forby medlemslandene å selge våpen til eller handle med partene.</div>
+<div><b>4 Militær makt.</b> I noen få tilfeller har FN grepet inn med soldater for å tvinge fram fred. FN-pakten tillater det bare når krigen kan spre seg til andre land, eller når sivilbefolkningen rammes særlig hardt.</div>
+<div class="after"><b>5 Fredsbygging etter krigen.</b> Avvæpne soldater, bygge opp landet, sende flyktninger hjem og hjelpe til med demokratiske valg.</div>
+</div>
+
+<h3 id="les-4">4 Hvorfor FN ikke alltid lykkes <small>s. 269–271</small></h3>
+<p class="short">FN har gjort verden fredeligere, men er ikke noe verdenspoliti. Tre ting står i veien: vetoretten, mangel på egen hær og at de fleste kriger er borgerkriger.</p>
+<p><b>Det FN har fått til:</b> 71 fredsbevarende operasjoner siden andre verdenskrig, og mange konflikter løst med forhandlinger. De siste 75 årene har hatt færre store kriger og langt færre drepte enn tida før FN.</p>
+<p><b>Det FN ikke har fått til:</b> Mange konflikter har likevel endt i krig. Vietnamkrigen varte i nesten 20 år og drepte mellom 3 og 4 millioner. De fleste kriger i dag er mindre intense og blir knapt nevnt i nyhetene.</p>
+<p><b>Grunn 1: De mektige kan si nei.</b> Bare <b>Sikkerhetsrådet</b> kan vedta at FN skal gripe inn. Alle land har plass i Generalforsamlingen, men Sikkerhetsrådet har bare 15 medlemmer. Fem av dem er faste: USA, Kina, Russland, Frankrike og Storbritannia. De har <b>vetorett</b>: hvis ett av dem stemmer nei, kan ikke FN gripe inn, selv om alle andre stemmer ja. Slik kan de fem stoppe alt som går mot deres egne interesser.</p>
+<p><em>Eksempel: Syria.</em> Krigen startet i 2011 som et opprør mot myndighetene, og ble raskt en krig der flere land og grupper blandet seg inn. En av dem var terrororganisasjonen Den islamske stat (IS), som kom fra Irak. Det er den blodigste krigen så langt i dette århundret: over 400 000 drept og mange millioner på flukt. Sivile ble hardt rammet, og det ble hevdet at kjemiske våpen ble brukt. Likevel var FN handlingslammet, fordi Russland og Kina flere ganger la ned veto.</p>
+<p><b>Grunn 2: Noen må stille opp.</b> FN har ingen egen hær. Medlemslandene må gi penger, soldater og utstyr. Over hundre land bidrar, men viljen varierer, og operasjonene får ofte for lite ressurser.</p>
+<p><em>Eksempel: Rwanda 1994.</em> Det var kjent på forhånd at hutuene, den største folkegruppa, planla å utrydde tutsiene. Lederen for FN-styrken advarte og ba om flere soldater. I stedet fikk han beskjed om å sende de fleste hjem. Heller ikke etter at folkemordet startet, ville medlemslandene sende soldater. De få som var igjen, måtte se på at rundt 800 000 tutsier ble drept på tre måneder. FNs generalsekretær Kofi Annan og USAs president har senere beklaget at verden sviktet.</p>
+<p><b>Grunn 3: De fleste kriger er borgerkriger.</b> Bare et fåtall av dagens kriger er mellom to land. De fleste er inni ett land. Da sier statssuverenitetsprinsippet at FN ikke har rett til å blande seg. Både Syria og Rwanda er eksempler.</p>
+<div class="word"><b>Krig</b> = væpnet konflikt der målet er å tilintetgjøre motstanderen eller tvinge den til å adlyde.<br><b>Borgerkrig</b> = væpnet konflikt mellom grupper inni et land, eller mellom myndighetene og en eller flere grupper.<br><b>Terrorisme</b> = bevisste voldelige aksjoner for å fremme en politisk sak ved å skape frykt hos mange.</div>
+<p><b>Løsningen: «ansvar for å beskytte» (2005).</b> Mange mente verden ikke kan se på at et folk blir utsatt for grove overgrep fra sine egne myndigheter. FN vedtok derfor et nytt prinsipp: Hvis et lands myndigheter ikke beskytter befolkningen mot grove brudd på menneskerettighetene, har FN rett til å gripe inn, om nødvendig med militær makt. Grove brudd betyr blant annet folkemord, krigsforbrytelser og etnisk rensing (forsøk på å utrydde hele folkegrupper). Dette er et unntak fra suverenitetsprinsippet.</p>
+
+<h3 id="les-5">5 EU, et fredsprosjekt? <small>s. 271–273</small></h3>
+<p class="short">EU ble startet for å hindre ny krig i Europa, og har lyktes med det. Men samarbeidet er under press.</p>
+<p>12. oktober 2012 fikk EU Nobels fredspris. Begrunnelsen var at EU og forløperne i over seksti år hadde fremmet fred og forsoning, demokrati og menneskerettigheter i Europa. Mange ble overrasket, og ikke alle var enige. Nordmenn har to ganger stemt nei til medlemskap.</p>
+<p>Forløperen til EU ble opprettet i 1951, i ruinene etter andre verdenskrig. Målet var å bygge bro over gamle motsetninger, særlig mellom erkefiendene Frankrike og Tyskland. Tette bånd skulle hindre nye kriger. Det har virket: EU-området har ikke hatt alvorlige væpnede konflikter siden.</p>
+<p><b>EU har utviklet seg på tre måter:</b></p>
+<ul>
+<li><b>Flere medlemsland.</b> Fra 6 til 27. Kroatia kom med i 2013. Flertallet av statene i Europa er nå medlemmer.</li>
+<li><b>Flere oppgaver.</b> Først handlet det om å fjerne toll, slik at varer kunne selges på like vilkår i alle medlemsland (et frihandelsområde). Senere kom jordbrukspolitikk, politisamarbeid, utenriks- og sikkerhetspolitikk og en liten EU-hær.</li>
+<li><b>Tettere og mer forpliktende.</b> Først måtte alle være enige, så hvert land hadde i praksis vetorett. Nå avgjøres flere saker med flertall. Da kan EU bestemme noe som gjelder alle, også dem som er imot.</li>
+</ul>
+<div class="word"><b>Overnasjonalitet</b> = en internasjonal organisasjon kan ta avgjørelser som alle medlemmene må følge. Derfor sier noen at EU på enkelte områder likner mer på en stat.</div>
+<p><b>Uenighet finnes fortsatt.</b> I 2015 økte antallet flyktninger fra Midtøsten og Afrika kraftig. EU-landene klarte ikke å bli enige. Tyskland tok imot 1 million flyktninger, mens andre land satte opp piggtrådgjerder. Forsøket på en kvoteordning, der hvert land tok sin del, falt i grus. Mye av ansvaret ble overlatt til Italia og Hellas, der de fleste kom i land.</p>
+<p>Likevel har forsøkene på enighet ført landene nærmere hverandre. En av EUs grunnleggere, Jean Monnet, mente det er bedre å krangle rundt et bord enn på en slagmark.</p>
+<p><b>Sprekker de siste årene.</b> Populistiske partier har gjort motstand mot EU til en hovedsak. De vil ikke at avgjørelser om deres land skal tas i EU-hovedstaden Brussel, og vil «ta tilbake kontrollen». Storbritannias utmelding (brexit, gjennomført 1. februar 2020) er det største tilbakeslaget for samarbeidet så langt.</p>
+
+<h3 id="les-6">6 Globale utfordringer <small>s. 273–275</small></h3>
+<p class="short">Noen problemer er for store for ett land. Klima, flukt og terror krysser grenser og krever samarbeid.</p>
+<p><b>Klima.</b> Skal CO₂-utslippene ned, må landene bli enige om tiltak og være villige til å ta sin del av kostnadene.</p>
+<div class="word"><b>Globalisering</b> = mennesker fra ulike deler av verden knyttes stadig tettere sammen. Mennesker, penger, informasjon og ideer krysser grensene oftere og i større mengder. Det gir mer samhandling, men gjør også landene mer avhengige av hverandre.</div>
+<p><b>Flukt.</b> Fattigdom i Afrika og krig i Midtøsten er ikke bare en tragedie for dem som bor der. Krig og fattigdom sender folk på flukt, mange i overfylte gummibåter over Middelhavet. I september 2015 druknet en tre år gammel gutt da familien prøvde å komme fra Tyrkia til Hellas. Bildet av gutten på stranda opprørte en hel verden. Spørsmålene er vanskelige: Skal vi stenge grensene eller ta imot? Kan vi hjelpe folk ut av fattigdom der de bor, eller stoppe krigene? Ingen land kan løse det alene.</p>
+<p><b>Terror.</b> Terrorisme er voldelige aksjoner for å fremme en politisk sak ved hjelp av frykt. Aksjonene rammer nesten alltid uskyldige sivile, og målet er å drepe flest mulig uten forvarsel.</p>
+<ul>
+<li>De fleste terroraksjonene i Europa de siste årene er utført av voldelige islamistiske grupper som al-Qaida og IS. De mener Europa og USA er i krig med den islamske verden. Organisasjonene har røtter i land som Irak og Afghanistan, men mange av gjerningspersonene har bodd i Europa i mange år.</li>
+<li>Anders Behring Breivik så også på seg selv som en frihetskjemper. Han ville vekke folk til kamp mot innvandring og det han kalte islamisering. Angrepene i regjeringskvartalet og på AUFs sommerleir på Utøya rettet seg mot dem han mente hadde ansvaret.</li>
+<li>Ideene hans deles av andre. I 2019 skjøt en terrorist rundt femti mennesker i to moskeer i Christchurch på New Zealand. I et manifest skrev han at han var inspirert av Breivik.</li>
+</ul>
+<p>Terror rammer altså mennesker langt unna stedene der konfliktene startet. Derfor er også terror en global utfordring.</p>
+
+<h3 id="les-7">7 Klima: vanskelig å bli enige, men landene prøver <small>s. 275–277</small></h3>
+<p class="short">Land konkurrerer og tenker på egne interesser. Derfor går klimasamarbeidet tregt. Likevel finnes det tre viktige avtaler.</p>
+<p>Miljøaktivisten Greta Thunberg sa i en tale til EU-lederne at det politiske systemet bare handler om konkurranse og om å vinne makt, og at verden i stedet må samarbeide og dele planetens ressurser rettferdig. Hun peker på det samme som resten av kapitlet: forholdet mellom land bygger på makt.</p>
+<p><b>Hvorfor er det vanskelig?</b></p>
+<ul>
+<li>Å stoppe klimaendringene koster. Vi må endre forbruket, og næringer som har gitt oss velstand må legges om.</li>
+<li>Hvem skal betale? Hvem skal si til Brasil at de må slutte å hogge regnskog, til USA at de må endre transporten, til Sør-Afrika at kullkraftverkene må stenges, eller til Norge at olja bør bli liggende?</li>
+<li>Politikere vil bli gjenvalgt. Upopulære valg er risikable.</li>
+<li>Det er tryggere å vente på at andre land går først. Da venter alle på alle, og det skjer for lite.</li>
+</ul>
+<p><b>Tre avtaler:</b></p>
+<div class="dl">
+<b>1992</b><span><b>Klimakonvensjonen</b> (FN). Landene ble enige om å samarbeide for å stabilisere utslippene av klimagasser. Siden har det vært årlige klimamøter.</span>
+<b>1997</b><span><b>Kyoto-avtalen.</b> Industrilandene skulle kutte utslippene med 5 prosent fra 1990-nivå innen 2012.</span>
+<b>2015</b><span><b>Paris-avtalen.</b> Mer ambisiøs, og alle land er med.</span>
+</div>
+<p><b>Paris-avtalen sier:</b></p>
+<ul>
+<li>Temperaturen skal ikke stige mer enn 2 grader, helst bare 1,5, innen utgangen av hundreåret.</li>
+<li>Avtalen sier ikke hvor mye hvert land skal kutte. Hvert land skal sette egne ambisiøse mål og gjøre alt det kan for å nå dem.</li>
+<li>Målene skal fornyes hvert femte år, og innsatsen skal økes hver gang.</li>
+<li>Også fattige land skal bidra. Men industrilandene, som står for mesteparten av utslippene, skal ta de største kuttene og gi økonomisk støtte til fattige land.</li>
+</ul>
+<p><b>Voksende splittelse.</b> Samtidig slår samarbeidet sprekker. President Trump trakk USA ut av flere handelsavtaler og varslet at USA ikke lenger ville følge INF-avtalen, en nedrustningsavtale med Russland som begrenser faren for atomkrig. Russlands leder Vladimir Putin viste ved å ta Krim at han bryr seg lite om hva verdenssamfunnet mener. Britene stemte for å forlate EU fordi de ville bestemme mer selv. Og nasjonalistiske og populistiske partier, som mener myndighetene først og fremst skal tenke på eget land, får mer støtte. Når alle setter seg selv først, blir det vanskelig å samarbeide.</p>
+
+<h3 id="les-8">8 Slik analyserer du en konflikt <small>s. 278–279</small></h3>
+<p class="short">Fire spørsmål du kan bruke på alle konflikter, også en læreren velger på prøven.</p>
+<div class="dl">
+<b>1</b><span><b>Hva handler den om?</b> Ofte flere årsaker: kontroll over landområder, naturressurser som vann eller olje, etniske motsetninger (språk, religion), eller kamp om politisk makt og retten til å styre seg selv.</span>
+<b>2</b><span><b>Hvem er partene?</b> Stater mot hverandre, eller grupper inni én stat? Hvis borgerkrig: regjeringen mot opposisjonen? Vil noen bryte ut og danne egen stat?</span>
+<b>3</b><span><b>Hvordan utkjempes den?</b> Med våpen eller bare trusler? Intens krig med mange drepte, eller sjeldne sammenstøt? Brukes terror? Hvor hardt rammes sivile?</span>
+<b>4</b><span><b>Hvordan kan den løses?</b> Forhandlinger. Kompromiss, for eksempel at en gruppe får et visst selvstyre innenfor staten. Økonomisk hjelp, fordi krig ofte har rot i fattigdom, eller trussel om handelsboikott. Fredsbevarende styrker som holder partene fra hverandre.</span>
+</div>
+
+<h2>Kapittel 15: Menneskerettighetene</h2>
+<p>Alle ønsker et liv i frihet og sikkerhet. Kapitlet handler om rettighetene som beskytter mennesker mot overgrep og undertrykking.</p>
+
+<h3 id="les-9">9 Hva er menneskerettigheter? <small>s. 281–282</small></h3>
+<p class="short">Menneskerettigheter er rettigheter og friheter alle mennesker har. De gjelder alle, også dem som har gjort noe grusomt.</p>
+<p><b>Eksempel: Breivik-saken.</b> 20. april 2016 skrev VG at staten hadde krenket Breiviks menneskerettigheter. Terroristen som drepte 77 mennesker 22. juli 2011, hadde saksøkt staten fordi han mente behandlingen i fengselet var umenneskelig. Han var blitt utsatt for nakenundersøkelser og hadde lenge vært hindret i kontakt med andre innsatte. Oslo tingrett mente dette brøt forbudet mot tortur og umenneskelig eller nedverdigende behandling i den europeiske menneskerettskonvensjonen. Staten anket og fikk til slutt medhold i at rettighetene hans ikke var krenket. Saken skapte sterke reaksjoner hos pårørende og overlevende. Hvordan kunne en som hadde gjort så stor urett, klage på urett mot seg selv?</p>
+<p>Svaret ligger i hva menneskerettigheter er. Begrepet omfatter både rettigheter og friheter: rett til liv og sikkerhet, privatliv, arbeid, helse og velferd, vern mot diskriminering, tros- og livssynsfrihet, ytringsfrihet og frihet fra tortur.</p>
+<div class="word"><b>Universelle</b> = gjelder alle mennesker. Tanken er at alle har noen grunnleggende behov som er like uansett kultur og samfunn. Fordi alle mennesker har samme verdi, gjelder rettighetene uavhengig av kjønn, klasse, seksuell legning, etnisitet og religion, og også for dem som har begått grusomme handlinger.</div>
+
+<h3 id="les-10">10 Erklæring og konvensjoner <small>s. 282–283</small></h3>
+<p class="short">Verdenserklæringen fra 1948 er grunnlaget, men er ikke bindende. Konvensjonene er bindende. I Europa gjelder i tillegg en egen konvensjon som er del av norsk lov.</p>
+<p><b>FNs verdenserklæring om menneskerettighetene.</b> FNs viktigste oppgave etter krigen var å hindre at grusomhetene, særlig Hitlers folkemord på jøder og andre minoriteter, skulle skje igjen. 10. desember 1948 vedtok FN Verdenserklæringen. Den er det viktigste grunndokumentet i menneskerettsarbeidet. I 30 artikler slår den fast at alle har naturgitte rettigheter som ingen, heller ikke staten, kan ta fra oss. Første artikkel sier at alle mennesker er født frie og med samme menneskeverd. Alle 193 FN-land har sluttet seg til den. Men den er <b>ikke rettslig bindende</b>.</p>
+<div class="word"><b>Konvensjon</b> = en avtale som er bindende for landene som godkjenner den. Mer forpliktende enn en erklæring. Stater som bryter en konvensjon, kan klages inn til FN, og andre kan presse dem til å følge den.</div>
+<p>Derfor er de fleste rettighetene fra erklæringen tatt inn i konvensjoner. <b>De to viktigste:</b></p>
+<ul>
+<li><b>Konvensjonen om sivile og politiske rettigheter.</b> Regler som skal sikre mennesker mot overgrep fra myndighetene i sitt eget land. <em>Sivile rettigheter:</em> blant annet ytringsfrihet, religionsfrihet og retten til privatliv. <em>Politiske rettigheter:</em> for eksempel stemmerett og rettssikkerhet.</li>
+<li><b>Konvensjonen om økonomiske, sosiale og kulturelle rettigheter.</b> Regler som gir innbyggerne rett til visse ytelser fra staten: arbeid, utdanning, sosial trygghet og en viss levestandard.</li>
+</ul>
+<p>FN har også konvensjoner om barns rettigheter, mot diskriminering av kvinner og mot tortur. De fleste land har signert konvensjonene, men noen har latt være.</p>
+<p><b>Den europeiske menneskerettskonvensjonen (EMK).</b> Norge og mange andre europeiske land har en egen avtale fra 1950. Den skal beskytte enkeltmenneskers frihet og rettigheter og gjennomføre mye av Verdenserklæringen. Den beskytter mest sivile rettigheter, men også noen politiske og økonomiske. Blant rettighetene er:</p>
+<ul>
+<li>retten til liv, og retten til frihet og sikkerhet</li>
+<li>forbud mot tortur og umenneskelig eller nedverdigende behandling og straff</li>
+<li>forbud mot slaveri og tvangsarbeid</li>
+<li>retten til ikke å bli straffet uten etter lov</li>
+<li>retten til privat- og familieliv, og retten til å gifte seg</li>
+<li>tanke-, samvittighets- og religionsfrihet</li>
+<li>ytringsfrihet, og forsamlings- og foreningsfrihet</li>
+<li>forbud mot diskriminering</li>
+</ul>
+<p>EMK er tatt inn i norsk lov. Derfor kan norske domstoler dømme i saker om brudd på menneskerettighetene, slik Oslo tingrett gjorde i Breivik-saken.</p>
+
+<h3 id="les-11">11 Urfolks rettigheter <small>s. 284</small></h3>
+<p class="short">Urfolk har egne rettigheter fordi de er minoriteter som lett mister både innflytelse, språk og levemåte.</p>
+<div class="word"><b>Urfolk</b> = en folkegruppe som holdt til i et landområde før andre bosatte seg der og opprettet en stat.</div>
+<p>Samene i Norge, Sverige, Finland og Russland er urfolk. Andre eksempler er inuitter i Canada og på Grønland og aboriginer i Australia. FN regner med at over 370 millioner mennesker i mer enn 70 land er urfolk.</p>
+<p><b>Hvorfor trenger de særlig vern?</b> De fleste urfolk er minoriteter og får lite innflytelse gjennom det politiske systemet. Språket og livsformen står i fare for å bli slukt av den dominerende kulturen. Noen urfolk er forfulgt av egne myndigheter og står i fare for å forsvinne.</p>
+<p><b>Rettighetene.</b> I 1989 kom en konvensjon om urfolks rettigheter. Den sier at urfolk har rett til å bevare og styrke egne institusjoner, kulturer og tradisjoner. Den gir blant annet rett til undervisning på eget språk, rett til å være med og bestemme i saker som angår dem, og rett til land, vann og andre naturressurser. I 2007 kom også en egen FN-erklæring om urfolks rettigheter.</p>
+<p><b>Norge.</b> Norge var det første landet som undertegnet konvensjonen. Samme år (1989) ble Sametinget opprettet. I 2005 vedtok Stortinget finnmarksloven, som gjør viktige prinsipper fra konvensjonen til norsk lov.</p>
+<p><b>Eksempel: Jovsset Ánte Sara.</b> Likevel oppstår det konflikter mellom staten og samene. Reineieren Sara ble pålagt å slakte store deler av flokken, fordi en lov satte en øvre grense for antall rein i et område av hensyn til miljøet. For ham sto både levebrød og kultur på spill: med så få dyr kunne han ikke føre familiens reindriftstradisjon videre. Han mente staten brøt både konvensjonen om sivile og politiske rettigheter og urfolkskonvensjonen. Etter mange runder i domstolene sendte han saken til FN. Staten ventet ikke på FN, og innen nyttår 2018 måtte han slakte 275 rein. Saken vakte oppsikt også utenfor Norge. Søsteren hans, kunstneren Máret Ánne Sara, protesterte med et teppe av 400 reinskaller foran Stortinget.</p>
+
+<h3 id="les-12">12 Er menneskerettighetene egentlig universelle? <small>s. 285–286</small></h3>
+<p class="short">Rettighetene skal gjelde alle. Kritikere mener de er en vestlig idé som ikke passer like godt overalt. Likevel har de bred støtte i hele verden.</p>
+<p><b>Tanken bak:</b> De som laget erklæringen, mente at alle mennesker har felles grunnleggende behov, og at rettighetene bygger på verdier som finnes i alle samfunn og kulturer.</p>
+<p><b>Kritikken:</b></p>
+<ul>
+<li>Ideen om at enkeltindivider har rettigheter er i stor grad europeisk, med røtter tilbake til de greske filosofene.</li>
+<li>Rettighetene tar derfor mest utgangspunkt i behovene til mennesker i Vesten, og for lite hensyn til verdier i andre kulturer.</li>
+<li>Menneskerettighetene handler bare om individets <em>rettigheter</em>. Mange kulturer legger mer vekt på individets <em>plikter</em> overfor fellesskapet.</li>
+<li>Eksempler: I flere asiatiske kulturer, som Kina og Pakistan, står samarbeid og lojalitet til fellesskapet sterkere enn i Vesten. I mange stammesamfunn er hensynet til stammen viktigst. I en rekke grupper står religiøse tradisjoner sterkere enn individuelle rettigheter.</li>
+</ul>
+<p><b>Svaret på kritikken:</b> Selv om menneskerettighetene er kritisert som en vestlig oppfinnelse, har de stor støtte over hele verden, på tvers av kulturer og livssyn.</p>
+
+<h3 id="les-13">13 Brudd på menneskerettighetene <small>s. 286–291</small></h3>
+<p class="short">Rettighetene brytes hver dag over hele verden, mest i land uten demokrati, men også i demokratier som Norge.</p>
+<div class="word"><b>Menneskerettsbrudd</b> = en stat gjør ikke det som står i menneskerettskonvensjonene den har forpliktet seg til.</div>
+<p>Mennesker fengsles for meningene sine, homofile forfølges, fanger tortureres, myndigheter sensurerer politiske motstandere, og barn må jobbe i stedet for å gå på skole. Bruddene er mer alvorlige og skjer oftere i stater uten demokratisk styre, som Nord-Korea og Saudi-Arabia. Men også demokratier bryter rettighetene. Flere har for eksempel dødsstraff.</p>
+<p><b>Retten til utdanning: Malala.</b> Malala Yousafzai vokste opp i Swat-dalen nord i Pakistan. Området ble tatt over av ekstremister. Over 400 skoler ble ødelagt, og jenter ble nektet skolegang. Malala protesterte og fortsatte på skolen. Da ble hun skutt i hodet på skolebussen. Hun overlevde, og i 2014 fikk hun Nobels fredspris som den yngste noensinne. Lik rett til utdanning står i artikkel 26 i Verdenserklæringen. Angrepet viser at makthaverne så på skolejenter som en trussel. Utdanning gir arbeid og trygghet, men gjør oss også til aktive medborgere som stiller kritiske spørsmål og står opp mot urett. I 2019 gikk rundt 260 millioner barn og unge ikke på skole, på grunn av fattigdom, krig eller undertrykking.</p>
+<p><b>Barnearbeid: telefonen din.</b> En mobiltelefon inneholder rundt 40 metaller. Ett av dem er kobolt, som det finnes mye av i Kongo. I 2016 viste en rapport fra Amnesty International at tusenvis av barn, noen bare sju år gamle, jobbet lange dager i koboltgruvene under farlige og helseskadelige forhold, uten hansker eller masker, for mellom 9 og 18 kroner dagen. Kobolten selges videre til batterier i mobiler, elbiler og annen elektronikk. Ifølge Amnesty kan produkter fra Apple, Samsung, Microsoft og Sony inneholde slik kobolt. FN anslår at rundt 150 millioner barn mellom 5 og 17 år er i barnearbeid. Det bryter FNs barnekonvensjon, som sier at alle under 18 har rett til fritid, lek og hvile. Fattigdom er en viktig årsak: de fattigste familiene trenger barnas inntekt for å overleve.</p>
+<p><b>Tros- og livssynsfrihet.</b> Friheten til å tro på hva du vil og vise det, og retten til ikke å tro, står i Verdenserklæringen. Likevel bor flertallet av verdens befolkning i land som begrenser den. Det skjer på to måter: gjennom <em>lover</em> (stenging av moskeer og andre gudshus, forbud mot religiøse symboler og plagg; i Norge har hijabforbud vært diskutert), og gjennom <em>trakassering og forfølgelse</em> fra grupper i samfunnet. I mange land finnes nasjonalistiske og innvandringskritiske partier som mener kulturen deres trues av minoriteter. Tall fra Pew Research Center for 2016 viste at flere land hadde strenge begrensninger enn i 2007, at både kristne, muslimer og jøder ble trakassert i flere land enn før, og at muslimer møtte begrensninger i 41 av 45 europeiske land.</p>
+<p><b>Norge, flinkest i klassen?</b> Norge er verdens mest demokratiske land ifølge demokratiindeksen til The Economist, og blant landene som respekterer menneskerettighetene mest. Demokrati og menneskerettigheter henger sammen. Men brudd skjer også her. Den europeiske menneskerettsdomstolen har fått rundt 1600 saker mot Norge. Det er lavt sammenliknet med andre land. Mange saker handler om retten til rettferdig rettssak, ytringsfrihet og retten til familieliv. De fleste er avvist, men flere ganger har domstolen slått fast at Norge har krenket rettighetene. I 2018 kritiserte FN Norge for ikke å gi god nok omsorg til enslige mindreårige asylsøkere, og for ikke å beskytte kvinner godt nok mot vold.</p>
+<p><b>Er klimakamp en menneskerettskamp?</b> Mange klimastreikende ungdommer spurte hva vitsen er med skole uten en framtid å utdanne seg til. Er retten til et levelig klima den mest grunnleggende av alle? FN mener klima og menneskerettigheter henger sammen: før Paris-møtet i 2015 sa FN at klimaendringene truer retten til helse, vann, mat og sikkerhet. Siden har miljøvernere i mange land saksøkt sine egne myndigheter. I 2018 ble den nederlandske staten dømt til å kutte mer, etter søksmål fra organisasjonen Urgenda. I Norge gikk Natur og Ungdom og Greenpeace i 2017 til sak mot staten for å stoppe oljeutbygging i Barentshavet. De viste til Grunnloven paragraf 112, som sier at alle har rett til et miljø som sikrer helsa. Domstolen var uenig, og mente at utslipp fra norsk olje som brennes i utlandet ikke var dekket av paragrafen.</p>
+
+<h3 id="les-14">14 Ytringsfrihet <small>s. 291</small></h3>
+<p class="short">Ytringsfrihet er en av de viktigste sivile rettighetene, fordi demokratiet ikke fungerer uten.</p>
+<div class="word"><b>Ytringsfrihet</b> = friheten til å uttrykke seg i ord eller handling.<br><b>Informasjonsfrihet</b> = friheten til å motta andres ytringer. Den er en del av ytringsfriheten.</div>
+<p>Den franske filosofen Voltaire skal ha sagt at han kunne være dypt uenig i det noen sa, men ville forsvare retten deres til å si det. Poenget er at vi bør kjempe for andres rett til å ytre seg, uansett hvor uenige vi er.</p>
+<p>Ytringsfriheten er en forutsetning for demokrati. Uten den er det vanskelig å utveksle meninger, delta i samfunnsdebatter og få nok informasjon til å stemme ved valg.</p>
+
+<div class="note"><b>To små feil i boka.</b> Forbudet mot tortur og umenneskelig behandling står i artikkel 3 i EMK (boka skriver artikkel 8). Den europeiske menneskerettsdomstolen ligger i Strasbourg (boka nevner Haag). Skriv «forbudet mot umenneskelig behandling i EMK», så er du trygg.</div>
+<p class="noprint"><a href="#start" style="font-weight:700;color:var(--k14)">Ferdig lest? Gå til interaktiv modus og test deg selv →</a></p>
+</section>
+
 <!-- BEGREPER -->
 <style>
 .flash{perspective:900px}
@@ -583,11 +847,14 @@ function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(M
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 
 /* Visninger */
-var views=['start','kap14','kap15','begreper','quiz','skriv'];
-function show(){var h=location.hash.replace('#','');if(views.indexOf(h)<0)h='start';
+var views=['start','kap14','kap15','begreper','quiz','skriv','les'];
+var lastInt='start';
+function show(){var raw=location.hash.replace('#','');var h=raw.indexOf('les')===0?'les':raw;if(views.indexOf(h)<0)h='start';
+ document.body.classList.toggle('reading',h==='les');if(h!=='les')lastInt=h;
+ $('#mLes').classList.toggle('on',h==='les');$('#mInt').classList.toggle('on',h!=='les');$('#mInt').setAttribute('href','#'+lastInt);
  views.forEach(function(v){document.getElementById(v).classList.toggle('on',v===h)});
  document.querySelectorAll('.tabs a').forEach(function(a){var on=a.getAttribute('href')==='#'+h;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- window.scrollTo(0,0);stats()}
+ var t=raw!==h&&document.getElementById(raw);if(t)t.scrollIntoView();else window.scrollTo(0,0);stats()}
 window.addEventListener('hashchange',show);
 
 /* Vetosimulator */
@@ -744,6 +1011,14 @@ WS.forEach(function(w){var d=el('details','wq');if(done.indexOf(w[0])>=0)d.class
  b.onclick=function(){var i=done.indexOf(w[0]);if(i<0){done.push(w[0]);d.classList.add('done');st.textContent='Øvd'}else{done.splice(i,1);d.classList.remove('done');st.textContent=''}store.set('done',done);stats()};
  r.appendChild(b);inn.appendChild(r);d.appendChild(inn);
  (w[0].charAt(0)==='s'?$('#wShort'):$('#wLong')).appendChild(d)});
+
+/* Lesemodus: lesetid og PDF */
+(function(){var w=$('#les').textContent.trim().split(/\s+/).length;$('#rdTime').textContent='Lesetid: ca. '+Math.round(w/180/5)*5+' minutter.';
+ var dl=null,blob=null,host=!!(window.claude&&window.claude.use);
+ if(host){window.claude.use('downloads').then(function(d){dl=d;if(d)fetch('lesehefte.pdf').then(function(r){return r.ok?r.blob():null}).then(function(b){blob=b}).catch(function(){})}).catch(function(){})}
+ $('#pdfBtn').addEventListener('click',function(e){if(!host)return;e.preventDefault();var m=$('#pdfMsg');
+  if(!dl||!blob){m.textContent='PDF-en er ikke klar i denne visningen ennå. Vent noen sekunder og prøv igjen.';return}
+  dl.save({filename:'Lesehefte samfunnsfag kap 14-15.pdf',data:blob}).then(function(){m.textContent='PDF-en er lagret.'}).catch(function(err){m.textContent=err&&err.code==='declined'?'Lagring avbrutt.':'Kunne ikke lagre PDF her. Åpne siden i en nettleser på PC eller Mac.'})})})();
 
 function stats(){$('#sBeg').textContent=known.length+'/'+CARDS.length;var b=store.get('best',0);$('#sQuiz').textContent=b?b+' %':'–';$('#sSkriv').textContent=done.length+'/'+WS.length}
 show();
